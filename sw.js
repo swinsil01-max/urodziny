@@ -1,5 +1,5 @@
 // Offline cache – zmień wersję po każdej aktualizacji plików
-const CACHE = 'urodziny-v1';
+const CACHE = 'urodziny-v2';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -16,6 +16,8 @@ self.addEventListener('activate', e => {
 // Najpierw sieć (świeża wersja), a bez internetu – z pamięci podręcznej
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // dane z GitHub API zawsze prosto z sieci – nie zapisujemy ich w pamięci podręcznej
+  if (new URL(e.request.url).origin !== self.location.origin && !e.request.url.includes('fonts.')) return;
   e.respondWith(
     fetch(e.request)
       .then(res => {
