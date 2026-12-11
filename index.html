@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urodziny</title>
+<meta name="theme-color" content="#7a2e3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Urodziny">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#7a2e3a; --wine-d:#5a1f29; --gold:#c9a24b; --cream:#fbf6ec; --paper:#fffdf8;
+    --ink:#2b2220; --muted:#857a72; --line:#eadfcc;
+    --ok:#3f8f5a; --warn:#d08a2a; --home:#4a78b0;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
+  body{min-height:100dvh;padding-bottom:calc(76px + var(--safe-b))}
+  header.top{
+    position:sticky;top:0;z-index:5;background:var(--wine);color:#fff;
+    padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;
+    box-shadow:0 2px 10px rgba(0,0,0,.15)
+  }
+  header.top h1{margin:0;font-family:"Playfair Display",serif;font-size:22px;letter-spacing:.5px}
+  header.top p{margin:2px 0 0;font-size:13px;opacity:.85}
+  main{max-width:640px;margin:0 auto;padding:16px}
+  .view{display:none}.view.active{display:block}
+
+  /* ---------- bottom nav ---------- */
+  nav.tabs{
+    position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:var(--paper);
+    border-top:1px solid var(--line);padding-bottom:var(--safe-b)
+  }
+  nav.tabs button{
+    flex:1;border:0;background:none;padding:10px 0 12px;font:inherit;font-size:12px;font-weight:700;
+    color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px
+  }
+  nav.tabs button .ic{font-size:22px;line-height:1}
+  nav.tabs button.on{color:var(--wine)}
+
+  /* ---------- shopping ---------- */
+  .progress{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+  .progress .row{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+  .bar{height:8px;background:var(--line);border-radius:6px;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--ok));width:0;transition:width .3s}
+  .addbox{display:flex;gap:8px;margin-bottom:8px}
+  .addbox input,.addbox select{
+    font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;min-width:0
+  }
+  .addbox input#newName{flex:1}
+  .addbox input#newQty{width:76px}
+  .addrow2{display:flex;gap:8px;margin-bottom:12px}
+  .addrow2 select{flex:1;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+  .btn{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:800;background:var(--wine);color:#fff}
+  .btn.ghost{background:transparent;color:var(--wine);border:1px solid var(--line)}
+  .filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
+  .filters button{
+    white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;
+    font:inherit;font-size:13px;font-weight:700;color:var(--muted)
+  }
+  .filters button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+  .group h3{
+    font-family:"Playfair Display",serif;font-size:17px;color:var(--wine);margin:16px 4px 6px;display:flex;justify-content:space-between
+  }
+  .group h3 small{font-family:Nunito;font-size:12px;color:var(--muted);font-weight:700}
+  ul.items{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  ul.items li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line)}
+  ul.items li:last-child{border-bottom:0}
+  .st{
+    flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:#fff;
+    display:grid;place-items:center;font-size:15px;color:#fff;padding:0
+  }
+  li[data-s="bought"] .st{background:var(--ok);border-color:var(--ok)}
+  li[data-s="home"] .st{background:var(--home);border-color:var(--home)}
+  li[data-s="missing"] .st{background:var(--warn);border-color:var(--warn)}
+  .it{flex:1;min-width:0}
+  .it .nm{font-weight:700;word-break:break-word}
+  .it .meta{font-size:12px;color:var(--muted)}
+  li[data-s="bought"] .nm,li[data-s="home"] .nm{text-decoration:line-through;color:var(--muted)}
+  .badge{display:inline-block;font-size:11px;font-weight:800;border-radius:8px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+  .b-missing{background:#fbe8cf;color:#8a5414}.b-home{background:#dde8f6;color:#2c5283}
+  .more{border:0;background:none;font-size:20px;color:var(--muted);padding:4px 6px}
+  .empty{text-align:center;color:var(--muted);padding:30px 10px}
+  .legend{font-size:12px;color:var(--muted);margin:14px 4px 0;line-height:1.7}
+  .legend b{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 8px;vertical-align:-1px}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .tools .btn{flex:1;font-size:14px}
+
+  /* ---------- sheet ---------- */
+  .sheet-bg{position:fixed;inset:0;background:rgba(30,15,15,.45);z-index:20;display:none}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--paper);border-radius:20px 20px 0 0;
+    padding:18px 16px calc(18px + var(--safe-b));transform:translateY(105%);visibility:hidden;transition:transform .22s,visibility .22s;max-width:640px;margin:0 auto
+  }
+  .sheet.open{transform:none;visibility:visible}.sheet-bg.open{display:block}
+  .sheet h4{margin:0 0 12px;font-family:"Playfair Display",serif;font-size:19px}
+  .sheet label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin:10px 0 4px}
+  .sheet input,.sheet select{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+  .stbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .stbtns button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;font:inherit;font-weight:700}
+  .stbtns button.on{outline:3px solid var(--gold)}
+  .sheet .acts{display:flex;gap:8px;margin-top:16px}
+  .sheet .acts .btn{flex:1}
+  .btn.danger{background:#fff;color:#b3261e;border:1px solid #f0c9c6}
+
+  /* ---------- restaurant menu ---------- */
+  .card{
+    position:relative;background:var(--paper);border-radius:6px;padding:30px 22px 34px;
+    box-shadow:0 10px 30px rgba(90,31,41,.15);border:1px solid var(--line);
+    background-image:radial-gradient(circle at 20% 0%,rgba(201,162,75,.08),transparent 60%),radial-gradient(circle at 100% 100%,rgba(122,46,58,.06),transparent 50%);
+  }
+  .card::before{content:"";position:absolute;inset:8px;border:1.5px solid var(--gold);border-radius:3px;pointer-events:none}
+  .card::after{content:"";position:absolute;inset:13px;border:.5px solid var(--gold);border-radius:2px;pointer-events:none;opacity:.6}
+  .mhead{text-align:center;margin-bottom:8px}
+  .mhead .orn{color:var(--gold);letter-spacing:6px;font-size:14px}
+  .mhead h2{font-family:"Playfair Display",serif;font-weight:800;font-size:40px;margin:4px 0 0;color:var(--wine);letter-spacing:1px}
+  .mhead p{font-family:"Playfair Display",serif;font-style:italic;color:var(--muted);margin:2px 0 0}
+  .course{margin-top:26px}
+  .course .ttl{display:flex;align-items:center;gap:10px;justify-content:center}
+  .course .ttl::before,.course .ttl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .course h3{font-family:"Playfair Display",serif;font-size:24px;margin:0;color:var(--wine);text-transform:uppercase;letter-spacing:3px}
+  .course .sub{text-align:center;font-family:"Playfair Display",serif;font-style:italic;color:var(--gold);font-size:16px;margin-top:2px}
+  .dish{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px dotted var(--line)}
+  .dish:last-child{border-bottom:0}
+  .dish .em{font-size:30px;line-height:1;flex:none;width:42px;height:42px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:50%}
+  .dish .tx{flex:1}
+  .dish .tx b{font-family:"Playfair Display",serif;font-size:18px;font-weight:600}
+  .dish .tx span{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.4}
+  .dish .tag{font-size:10px;font-weight:800;color:var(--wine);border:1px solid var(--wine);border-radius:10px;padding:1px 6px;margin-left:6px;vertical-align:3px;letter-spacing:.5px}
+  .mfoot{text-align:center;margin-top:26px;font-family:"Playfair Display",serif;font-style:italic;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:calc(90px + var(--safe-b));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;z-index:30;pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>🎂 Urodziny</h1>
+  <p id="subtitle">Lista zakupów</p>
+</header>
+
+<main>
+  <!-- ============ ZAKUPY ============ -->
+  <section id="v-shop" class="view active">
+    <div class="progress">
+      <div class="row"><span>Postęp zakupów</span><span id="progTxt">0 / 0</span></div>
+      <div class="bar"><i id="progBar"></i></div>
+    </div>
+
+    <form class="addbox" id="addForm" autocomplete="off">
+      <input id="newName" placeholder="Dodaj produkt…" required>
+      <input id="newQty" placeholder="ilość">
+      <button class="btn" type="submit" aria-label="Dodaj">＋</button>
+    </form>
+    <div class="addrow2">
+      <select id="newCat"></select>
+    </div>
+
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+
+    <div class="legend">
+      Stuknij kółko, aby zmienić status:
+      <b style="border:2px solid var(--line)"></b>do kupienia
+      <b style="background:var(--ok)"></b>kupione
+      <b style="background:var(--home)"></b>mam w domu
+      <b style="background:var(--warn)"></b>brak w sklepie
+    </div>
+
+    <div class="tools">
+      <button class="btn ghost" id="shareBtn">📤 Udostępnij listę</button>
+      <button class="btn ghost" id="resetBtn">↺ Przywróć domyślną</button>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section id="v-menu" class="view">
+    <div class="card">
+      <div class="mhead">
+        <div class="orn">✦ ✦ ✦</div>
+        <h2>Menu</h2>
+        <p>przyjęcie urodzinowe</p>
+      </div>
+
+      <div class="course">
+        <div class="ttl"><h3>Obiad</h3></div>
+        <div class="dish"><div class="em">🍜</div><div class="tx"><b>Mini ramen</b><span>bulion, makaron, jajko, dymka</span></div></div>
+        <div class="dish"><div class="em">🥣</div><div class="tx"><b>Zupa Szymek <span class="tag" style="display:inline">SPECJAŁ</span></b><span>przepis szefa kuchni</span></div></div>
+        <div class="dish"><div class="em">🍲</div><div class="tx"><b>Gulasz z kurczaka</b><span>w kremowym sosie ze szpinakiem, podany z ryżem i ziemniaczkami</span></div></div>
+      </div>
+
+      <div class="course">
+        <div class="ttl"><h3>Podwieczorek</h3></div>
+        <div class="dish"><div class="em">🎂</div><div class="tx"><b>Ciasto</b><span>urodzinowe, ze świeczkami</span></div></div>
+        <div class="dish"><div class="em">🍬</div><div class="tx"><b>Przekąski słodkie</b><span>ciasteczka, słodycze, owoce</span></div></div>
+        <div class="dish"><div class="em">🥨</div><div class="tx"><b>Przekąski słone</b><span>chipsy, paluszki, orzeszki</span></div></div>
+        <div class="dish"><div class="em">🥤</div><div class="tx"><b>Napoje</b><span>soki, woda, napoje gazowane, kawa i herbata</span></div></div>
+      </div>
+
+      <div class="course">
+        <div class="ttl"><h3>Kolacja</h3></div>
+        <div class="sub">~ smaki świata ~</div>
+        <div class="dish"><div class="em">🌭</div><div class="tx"><b>Hot dog amerykański</b><span>🇺🇸 bułka, parówka, musztarda, ketchup, cebulka prażona</span></div></div>
+        <div class="dish"><div class="em">🌮</div><div class="tx"><b>Tacos</b><span>🇲🇽 tortille, mięso, salsa, kolendra, limonka</span></div></div>
+        <div class="dish"><div class="em">🥖</div><div class="tx"><b>Zestaw polski</b><span>🇵🇱 wędliny, kiełbasa, ogórki kiszone, chleb</span></div></div>
+        <div class="dish"><div class="em">🥪</div><div class="tx"><b>Bagietka wietnamska</b><span>🇻🇳 bánh mì – pikle z marchewki i rzodkwi, kolendra, chili</span></div></div>
+      </div>
+
+      <div class="mfoot">Smacznego! ✦</div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-v="shop" class="on"><span class="ic">🛒</span>Zakupy</button>
+  <button data-v="menu"><span class="ic">🍽️</span>Menu</button>
+</nav>
+
+<!-- edit sheet -->
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet">
+  <h4>Edytuj produkt</h4>
+  <label>Nazwa</label><input id="eName">
+  <label>Ilość</label><input id="eQty">
+  <label>Kategoria</label><select id="eCat"></select>
+  <label>Status</label>
+  <div class="stbtns" id="eSt"></div>
+  <div class="acts">
+    <button class="btn danger" id="eDel">Usuń</button>
+    <button class="btn" id="eSave">Zapisz</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'urodziny-zakupy-v1';
+const CATS = ['Obiad','Podwieczorek','Kolacja','Napoje','Inne'];
+const ST = {
+  todo:    {lbl:'Do kupienia',    ic:''},
+  bought:  {lbl:'Kupione',        ic:'✓'},
+  home:    {lbl:'Mam w domu',     ic:'⌂'},
+  missing: {lbl:'Brak w sklepie', ic:'!'}
+};
+const CYCLE = ['todo','bought','home','missing'];
+
+const DEFAULTS = [
+  // Obiad – ramen
+  ['Makaron ramen','4 opak.','Obiad'],['Bulion / kości na wywar','1 kg','Obiad'],['Sos sojowy','1 butelka','Obiad'],
+  ['Jajka','10 szt.','Obiad'],['Dymka','2 pęczki','Obiad'],['Imbir','1 kawałek','Obiad'],
+  // Obiad – zupa Szymek
+  ['Składniki na zupę Szymek','','Obiad'],
+  // Obiad – gulasz
+  ['Filet z kurczaka','1,5 kg','Obiad'],['Śmietanka 30%','2 x 500 ml','Obiad'],['Szpinak świeży','300 g','Obiad'],
+  ['Czosnek','1 główka','Obiad'],['Cebula','3 szt.','Obiad'],['Ryż','1 kg','Obiad'],['Ziemniaki (młode / małe)','2 kg','Obiad'],
+  // Podwieczorek
+  ['Ciasto / tort','1 szt.','Podwieczorek'],['Świeczki','1 opak.','Podwieczorek'],['Ciasteczka','2 opak.','Podwieczorek'],
+  ['Owoce','','Podwieczorek'],['Chipsy','3 opak.','Podwieczorek'],['Paluszki','2 opak.','Podwieczorek'],['Orzeszki','1 opak.','Podwieczorek'],
+  // Napoje
+  ['Woda','6 x 1,5 l','Napoje'],['Soki','4 l','Napoje'],['Napoje gazowane','4 x 2 l','Napoje'],['Kawa / herbata','','Napoje'],['Lód','1 worek','Napoje'],
+  // Kolacja
+  ['Bułki do hot dogów','12 szt.','Kolacja'],['Parówki','12 szt.','Kolacja'],['Musztarda, ketchup','','Kolacja'],['Cebulka prażona','1 opak.','Kolacja'],
+  ['Tortille','2 opak.','Kolacja'],['Mięso mielone','1 kg','Kolacja'],['Salsa','1 słoik','Kolacja'],['Limonki','3 szt.','Kolacja'],['Kolendra','2 pęczki','Kolacja'],
+  ['Wędliny','','Kolacja'],['Kiełbasa','1 kg','Kolacja'],['Ogórki kiszone','1 słoik','Kolacja'],['Chleb','1 bochenek','Kolacja'],
+  ['Bagietki','4 szt.','Kolacja'],['Marchew + rzodkiew (pikle)','','Kolacja'],['Chili','2 szt.','Kolacja'],
+  // Inne
+  ['Talerzyki i kubeczki','','Inne'],['Serwetki','','Inne'],['Balony','','Inne']
+];
+
+const uid = () => Math.random().toString(36).slice(2,10);
+const mkDefaults = () => DEFAULTS.map(([name,qty,cat]) => ({id:uid(),name,qty,cat,s:'todo'}));
+
+let items, filter = 'all', editing = null;
+function load(){
+  try{ items = JSON.parse(localStorage.getItem(KEY)); }catch(e){ items = null; }
+  if(!Array.isArray(items)) items = mkDefaults();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(items)); }catch(e){} }
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800); }
+
+function render(){
+  const done = items.filter(i => i.s==='bought'||i.s==='home').length;
+  $('#progTxt').textContent = `${done} / ${items.length}`;
+  $('#progBar').style.width = items.length ? (done/items.length*100)+'%' : '0';
+
+  const counts = {all:items.length, todo:0, missing:0, done:done};
+  items.forEach(i => { if(i.s==='todo') counts.todo++; if(i.s==='missing') counts.missing++; });
+  const F = [['all','Wszystko'],['todo','Do kupienia'],['missing','Brak w sklepie'],['done','Załatwione']];
+  $('#filters').innerHTML = F.map(([k,l]) => `<button data-f="${k}" class="${filter===k?'on':''}">${l} (${counts[k]})</button>`).join('');
+
+  const vis = items.filter(i => filter==='all' || (filter==='done' ? (i.s==='bought'||i.s==='home') : i.s===filter));
+  if(!vis.length){ $('#list').innerHTML = `<div class="empty">${filter==='todo' ? '🎉 Wszystko kupione!' : 'Brak pozycji'}</div>`; return; }
+
+  const order = {todo:0, missing:1, home:2, bought:3};
+  $('#list').innerHTML = CATS.map(cat => {
+    const g = vis.filter(i => i.cat===cat).sort((a,b) => order[a.s]-order[b.s]);
+    if(!g.length) return '';
+    const left = g.filter(i => i.s==='todo'||i.s==='missing').length;
+    return `<div class="group"><h3>${cat}<small>${left ? 'zostało '+left : '✓ gotowe'}</small></h3><ul class="items">` +
+      g.map(i => `<li data-id="${i.id}" data-s="${i.s}">
+        <button class="st" data-act="cycle" aria-label="Zmień status">${ST[i.s].ic}</button>
+        <div class="it" data-act="edit"><div class="nm">${esc(i.name)}${i.s==='missing'?'<span class="badge b-missing">brak</span>':''}${i.s==='home'?'<span class="badge b-home">w domu</span>':''}</div>${i.qty?`<div class="meta">${esc(i.qty)}</div>`:''}</div>
+        <button class="more" data-act="edit" aria-label="Edytuj">⋯</button>
+      </li>`).join('') + `</ul></div>`;
+  }).join('');
+}
+
+// category selects
+const catOpts = CATS.map(c => `<option>${c}</option>`).join('');
+$('#newCat').innerHTML = catOpts; $('#eCat').innerHTML = catOpts;
+$('#newCat').value = 'Inne';
+
+$('#addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#newName').value.trim(); if(!name) return;
+  items.push({id:uid(), name, qty:$('#newQty').value.trim(), cat:$('#newCat').value, s:'todo'});
+  $('#newName').value=''; $('#newQty').value=''; save(); render(); toast('Dodano: '+name); $('#newName').focus();
+});
+
+$('#filters').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; render(); });
+
+$('#list').addEventListener('click', e => {
+  const actEl = e.target.closest('[data-act]'); if(!actEl) return;
+  const li = actEl.closest('li'); const it = items.find(i => i.id===li.dataset.id); if(!it) return;
+  if(actEl.dataset.act==='cycle'){
+    it.s = CYCLE[(CYCLE.indexOf(it.s)+1) % CYCLE.length];
+    if(navigator.vibrate) navigator.vibrate(15);
+    save(); render();
+  } else openSheet(it);
+});
+
+// sheet
+let eStatus;
+function openSheet(it){
+  editing = it; eStatus = it.s;
+  $('#eName').value = it.name; $('#eQty').value = it.qty; $('#eCat').value = it.cat;
+  drawSt();
+  $('#sheet').classList.add('open'); $('#sheetBg').classList.add('open');
+}
+function drawSt(){ $('#eSt').innerHTML = CYCLE.map(k => `<button data-k="${k}" class="${eStatus===k?'on':''}">${ST[k].lbl}</button>`).join(''); }
+function closeSheet(){ $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); editing=null; }
+$('#eSt').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; eStatus=b.dataset.k; drawSt(); });
+$('#sheetBg').addEventListener('click', closeSheet);
+$('#eSave').addEventListener('click', () => {
+  if(!editing) return;
+  editing.name = $('#eName').value.trim() || editing.name;
+  editing.qty = $('#eQty').value.trim(); editing.cat = $('#eCat').value; editing.s = eStatus;
+  save(); render(); closeSheet();
+});
+$('#eDel').addEventListener('click', () => {
+  if(!editing) return;
+  if(!confirm('Usunąć „'+editing.name+'”?')) return;
+  items = items.filter(i => i !== editing); save(); render(); closeSheet(); toast('Usunięto');
+});
+
+// share / reset
+$('#shareBtn').addEventListener('click', async () => {
+  const lines = ['🎂 Urodziny – lista zakupów',''];
+  CATS.forEach(cat => {
+    const g = items.filter(i => i.cat===cat && (i.s==='todo'||i.s==='missing'));
+    if(!g.length) return;
+    lines.push(cat.toUpperCase());
+    g.forEach(i => lines.push(`☐ ${i.name}${i.qty?' – '+i.qty:''}${i.s==='missing'?' (brak w sklepie)':''}`));
+    lines.push('');
+  });
+  const text = lines.join('\n');
+  try{
+    if(navigator.share) await navigator.share({title:'Lista zakupów', text});
+    else { await navigator.clipboard.writeText(text); toast('Skopiowano do schowka'); }
+  }catch(e){}
+});
+$('#resetBtn').addEventListener('click', () => {
+  if(!confirm('Przywrócić domyślną listę? Twoje zmiany zostaną usunięte.')) return;
+  items = mkDefaults(); filter='all'; save(); render(); toast('Przywrócono');
+});
+
+// tabs
+document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav.tabs button').forEach(x => x.classList.toggle('on', x===b));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id==='v-'+b.dataset.v));
+  $('#subtitle').textContent = b.dataset.v==='shop' ? 'Lista zakupów' : 'Menu przyjęcia';
+  window.scrollTo(0,0);
+}));
+
+load(); render();
+
+if('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
