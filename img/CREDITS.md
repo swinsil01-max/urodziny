@@ -4,7 +4,7 @@ Wszystkie zdjęcia pochodzą z Wikimedia Commons, zmniejszone do 800 px. Licencj
 
 | Danie | Plik | Autor | Licencja |
 |---|---|---|---|
-| ramen | [Bikkuri-rahmen.jpg](https://commons.wikimedia.org/wiki/File:Bikkuri-rahmen.jpg) | Inoue-hiro | CC BY-SA 3.0 |
+| ramen | [pin](https://www.pinterest.com/pin/4594938374221870144/) | Pinterest (wybrane przez gospodarza) | – |
 | gorditas | [CanatlánDurango002.jpg](https://commons.wikimedia.org/wiki/File:Canatl%C3%A1nDurango002.jpg) | Thelmadatter | CC BY-SA 4.0 |
 | banhmi | [2023-12-10 Coffee and bánh mì in Saigon.jpg](https://commons.wikimedia.org/wiki/File:2023-12-10_Coffee_and_b%C3%A1nh_m%C3%AC_in_Saigon.jpg) | 源義信 | CC BY 4.0 |
 | frytki | [941f50-splendid-table-french-fries.jpg](https://commons.wikimedia.org/wiki/File:941f50-splendid-table-french-fries.jpg) | Sq2id | CC BY-SA 4.0 |
