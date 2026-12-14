@@ -206,6 +206,15 @@
   .c2 .dish .em{background:#fff0f5}.c3 .dish .em{background:#eef1fb}
   .dish:hover .em,.dish:active .em{transform:rotate(-10deg) scale(1.1)}
   .dish .tx{flex:1}
+  .mph img,.ph img{cursor:zoom-in}
+  .mph{position:relative}.mph::after{content:"⤢";position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:rgba(14,26,58,.5);color:#fff;font-size:14px;display:grid;place-items:center;pointer-events:none}
+  #lb{position:fixed;inset:0;z-index:200;background:rgba(8,14,32,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .25s;touch-action:pinch-zoom}
+  #lb.on{opacity:1}
+  #lb img{max-width:100%;max-height:78vh;border-radius:18px;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.5);transform:scale(.92);transition:transform .35s var(--spring)}
+  #lb.on img{transform:scale(1)}
+  #lb .lbt{color:#fff;font-family:"Bricolage Grotesque";font-size:20px;font-weight:600;margin-top:14px;text-align:center}
+  #lb .lbs{color:rgba(255,255,255,.6);font-size:12px;margin-top:4px}
+  #lb .lbx{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px}
   .mph{margin:2px 0 10px;border-radius:18px;overflow:hidden;background:var(--ice);box-shadow:0 8px 20px -10px rgba(14,26,58,.35)}.mph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
   .dish .tx b{font-family:"Bricolage Grotesque";font-size:18px;font-weight:600;letter-spacing:-.2px}
   .dish .tx .what{display:block;font-size:13.5px;color:var(--navy);opacity:.8;margin-top:3px;line-height:1.45}
@@ -477,9 +486,9 @@
       <div class="dish" data-id="banhmi"><div class="em">🥖</div><div class="tx"><b><span class="flag">🇻🇳</span>Bagietka wietnamska</b>
         <span class="what">Bánh mì – wietnamska chrupiąca bagietka, królowa ulicznego street foodu: smażona łopatka, kolendra, prażona kukurydza i cebulka, ogórki, marchewka, limonka i sos łagodny albo ostry.</span>
         <span class="fun">Ciekawostka: „bánh mì” ma własne hasło w Oxford English Dictionary – od 2011 roku. Kanapka z dyplomem!</span></div></div>
-      <div class="dish" data-id="frytki"><div class="em">🍟</div><div class="tx"><b>Frytki pieczone <span class="tag">DODATEK</span></b>
-        <span class="what">Złociste frytki pieczone w piekarniku – dodatek do kolacji, pasuje do wszystkiego.</span>
-        <span class="fun">Pieczone, więc się nie liczą. Prawda?</span></div></div>
+      <div class="dish" data-id="frytki"><div class="em">🍟</div><div class="tx"><b>Frytki z air fryera <span class="tag">DODATEK</span></b>
+        <span class="what">Złociste, chrupiące frytki z air fryera – prawie bez tłuszczu. Dodatek do kolacji, pasuje do wszystkiego.</span>
+        <span class="fun">Z air fryera, więc się nie liczą. Prawda?</span></div></div>
     </div>
 
     <button class="cta" id="goOrder"><span class="e">🛎️</span><span style="flex:1"><b>Złóż zamówienie</b><span>Wybierz swoje warianty – kuchnia już czeka</span></span><span style="font-size:22px">→</span></button>
@@ -692,7 +701,7 @@ const DISHES = [
     groups:[
       {id:'d', l:'Do środka', o:['Łopatka smażona','Kolendra','Prażona kukurydza','Prażona cebulka','Ogórek świeży','Ogórek konserwowy','Ogórek curry','Marchewka julienne (cienkie wstążki)','Limonka (do skropienia)']},
       {id:'s', l:'Sos', o:['Łagodny','Ostry']}]},
-  {id:'frytki', course:'Kolacja', em:'🍟', name:'Frytki pieczone (dodatek)', want:'Poproszę 🍟', groups:[]}
+  {id:'frytki', course:'Kolacja', em:'🍟', name:'Frytki z air fryera (dodatek)', want:'Poproszę 🍟', groups:[]}
 ];
 const CHEF = '👨‍🍳 wybór szefa kuchni';
 const hasCustom = d => d.groups.length > 0;
@@ -1416,6 +1425,33 @@ if('serviceWorker' in navigator){
     document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') r.update().catch(()=>{}); });
   }).catch(()=>{}));
 }
+</script>
+<div id="lb" hidden><button class="lbx" aria-label="Zamknij">✕</button><img alt=""><div class="lbt"></div><div class="lbs">zdjęcie poglądowe · dotknij, żeby zamknąć</div></div>
+<script>
+(function(){
+  const lb = document.getElementById('lb'), im = lb.querySelector('img'), t = lb.querySelector('.lbt');
+  let open = false;
+  function show(src, title){
+    im.src = src; t.innerHTML = title || ''; lb.hidden = false; requestAnimationFrame(() => lb.classList.add('on'));
+    if(!open){ open = true; history.pushState({lb:1}, ''); }
+  }
+  function hide(fromPop){
+    if(!open) return; open = false; lb.classList.remove('on'); setTimeout(() => { lb.hidden = true; }, 250);
+    if(!fromPop && history.state && history.state.lb) history.back();
+  }
+  document.addEventListener('click', e => {
+    const img = e.target.closest('.mph img, .ph img'); if(!img) return;
+    e.preventDefault(); e.stopPropagation();
+    const dish = img.closest('.dish'), card = img.closest('.dcard');
+    let title = '';
+    if(dish) title = dish.querySelector('.tx > b').innerHTML;
+    else if(card) title = card.querySelector('.dh b').innerHTML;
+    show(img.currentSrc || img.src, title);
+  }, true);
+  lb.addEventListener('click', () => hide());
+  window.addEventListener('popstate', () => hide(true));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') hide(); });
+})();
 </script>
 </body>
 </html>
