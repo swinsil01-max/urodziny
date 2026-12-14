@@ -1,5 +1,5 @@
 // Offline cache – zmień wersję po każdej aktualizacji plików
-const CACHE = 'urodziny-v6';
+const CACHE = 'urodziny-v7';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

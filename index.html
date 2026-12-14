@@ -267,6 +267,7 @@
   .note{margin-top:6px;resize:none;min-height:70px}
   .ph{margin:0 0 10px;position:relative;border-radius:16px;overflow:hidden;background:var(--ice)}
   .ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+  .ph .phc{position:absolute;right:8px;bottom:8px;font-size:9px;color:#fff;background:rgba(14,26,58,.45);padding:2px 6px;border-radius:99px;text-decoration:none;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ph figcaption{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(14,26,58,.55);padding:3px 8px;border-radius:99px;backdrop-filter:blur(4px)}
   .ddesc{font-size:13.5px;line-height:1.45;color:var(--navy);opacity:.85;margin:0 2px 10px}
   .kinia{margin:0 0 10px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#ffe3ef,#fff3c4);font-size:14px;font-weight:700;animation:wobbleIn .6s var(--spring)}
@@ -642,6 +643,7 @@ const guestBy = n => GUESTS.find(g => g.n === n) || {n, e:'🙂', c:'#eee'};
 // warianty dań (bez pytania o porcje – danie trafia do zamówienia, gdy coś wybierzesz)
 const COFFEES = ['Cappuccino','Flat White','Black Coffee','Latte Macchiato'];
 const KINIA = 'Kinia';
+const PHOTO_CREDITS = {"ramen": {"a": "Inoue-hiro", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Bikkuri-rahmen.jpg"}, "gorditas": {"a": "Thelmadatter", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Canatl%C3%A1nDurango002.jpg"}, "banhmi": {"a": "源義信", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:2023-12-10_Coffee_and_b%C3%A1nh_m%C3%AC_in_Saigon.jpg"}, "frytki": {"a": "Sq2id", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:941f50-splendid-table-french-fries.jpg"}, "ciasto": {"a": "Judgefloro", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:07559jfBirthday_cakesfvf.jpg"}, "gulasz": {"a": "Mom the Barbarian", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Chicken_Paprikas.jpg"}, "napoje": {"a": "Acabashi", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Flat_white_coffee_at_Highdown_Gardens,_Worthing,_West_Sussex,_England.jpg"}, "polski": {"a": "Acabashi", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Ham_and_cheese_roll_Caf%C3%A9_Marina_Lordship_Lane_Tottenham_London_England.jpg"}, "slone": {"a": "Toby Scratch Fanatic", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:A_bowl_of_snacks.jpg"}, "hotdog": {"a": "Revisorius", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Hot_Dogs_with_Ketchup_and_Onions.jpg"}, "slodkie": {"a": "Wheeler Cowperthwaite", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:5-25-2025_Earl_grey_cookies_with_extra_orange_rind_-_001.jpg"}};
 const DISHES = [
   {id:'ramen', course:'Obiad', em:'🍜', name:'Mini ramen',
     info:{b:'Baza: Tantanmen', d:'Kremowa nuta sezamu i orzechów arachidowych z mixem jasnego i ciemnego miso tare.', notFor:KINIA},
@@ -1093,7 +1095,8 @@ function renderOrderForm(){
     const sum = dishSummary(d, dr.sel);
     const isOpen = openDish === d.id;
     const chefOn = s.chef && hasCustom(d);
-    let body = `<figure class="ph"><img src="img/${d.id}.jpg" alt="${esc(d.name)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>zdjęcie poglądowe</figcaption></figure>`;
+    const pc = PHOTO_CREDITS[d.id];
+    let body = pc ? `<figure class="ph"><img src="img/${d.id}.jpg" alt="${esc(d.name)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>zdjęcie poglądowe</figcaption><a class="phc" href="${pc.u}" target="_blank" rel="noopener">© ${esc(pc.a)} · ${esc(pc.l)}</a></figure>` : '';
     if(menuDesc[d.id]) body += `<p class="ddesc">${esc(menuDesc[d.id])}</p>`;
     if(d.kinia && curGuest === KINIA) body += `<div class="kinia"><span>✨ Specjalnie dla Ciebie</span>${d.kinia}</div>`;
     if(d.joke) body += `<div class="joke">${d.joke}</div>`;
