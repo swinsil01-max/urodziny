@@ -190,7 +190,7 @@
   .mhero h2{font-size:44px;margin:0;letter-spacing:-2px;line-height:1}
   .mhero h2 span{color:var(--blue)}
   .mhero p{color:var(--muted);margin:6px 0 0}
-  .course{border-radius:28px;margin-top:18px;overflow:hidden;background:var(--card);box-shadow:0 8px 24px rgba(14,26,58,.07)}
+  .course{border-radius:28px;margin-top:18px;overflow:clip;background:var(--card);box-shadow:0 8px 24px rgba(14,26,58,.07)}
   .course .ch{position:relative;padding:18px 18px 16px;color:#fff;min-height:110px;overflow:hidden}
   .course .ch .when{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;opacity:.85}
   .course .ch h3{margin:2px 0 0;font-size:32px;letter-spacing:-1px}
@@ -206,6 +206,11 @@
   .c2 .dish .em{background:#fff0f5}.c3 .dish .em{background:#eef1fb}
   .dish:hover .em,.dish:active .em{transform:rotate(-10deg) scale(1.1)}
   .dish .tx{flex:1}
+  /* przewijanie menu „po pozycji”: każda runda i każde danie zatrzymuje się pod nagłówkiem */
+  html.snap{scroll-snap-type:y mandatory}
+  html.snap #v-menu .mhero{scroll-snap-align:start;scroll-margin-top:100vh}
+  html.snap #v-menu .course .ch, html.snap #v-menu .dish, html.snap #v-menu .cta{scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:calc(var(--hh,80px) + 8px)}
+  html.snap #v-menu .mfoot{scroll-snap-align:end}
   .mph img,.ph img{cursor:zoom-in}
   .mph{position:relative}.mph::after{content:"⤢";position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:rgba(14,26,58,.5);color:#fff;font-size:14px;display:grid;place-items:center;pointer-events:none}
   #lb{position:fixed;inset:0;z-index:200;background:rgba(8,14,32,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .25s;touch-action:pinch-zoom}
@@ -1378,6 +1383,7 @@ function showTab(v){
   movePill();
   if(v === 'shop'){ animateNext = true; renderShop(); }
   if(v === 'order') renderOrders();
+  document.documentElement.classList.toggle('snap', v === 'menu');
   window.scrollTo(0,0);
 }
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.15}) : null;
@@ -1386,6 +1392,9 @@ document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('cl
 $('#goOrder').addEventListener('click', () => showTab('order'));
 
 /* ================= start ================= */
+const setHH = () => document.documentElement.style.setProperty('--hh', $('header.top').offsetHeight + 'px');
+setHH(); window.addEventListener('resize', setHH);
+document.documentElement.classList.toggle('snap', $('#v-menu').classList.contains('active'));
 document.body.classList.toggle('guest', isGuest());
 renderAll(); booted = true;
 addEventListener('resize', movePill); movePill();
