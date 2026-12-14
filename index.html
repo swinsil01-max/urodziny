@@ -1408,7 +1408,14 @@ setInterval(() => { if(document.visibilityState === 'visible' && !document.activ
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') sync(); });
 window.addEventListener('online', sync);
 
-if('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){
+  // nowa wersja aplikacji → przeładuj raz, żeby od razu było widać zmiany
+  const hadCtrl = !!navigator.serviceWorker.controller; let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if(hadCtrl && !reloaded){ reloaded = true; location.reload(); } });
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(r => {
+    document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') r.update().catch(()=>{}); });
+  }).catch(()=>{}));
+}
 </script>
 </body>
 </html>
