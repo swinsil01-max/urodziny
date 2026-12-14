@@ -265,6 +265,27 @@
   .opt.on{border-color:var(--blue);background:var(--blue);color:#fff;transform:scale(1.04)}
   .opt.skip.on{border-color:#b8c2d8;background:#b8c2d8}
   .note{margin-top:6px;resize:none;min-height:70px}
+  .joke{margin:2px 0 8px;padding:10px 12px;border-radius:14px;background:#fff3c4;font-weight:700;font-size:14px;animation:wobbleIn .6s var(--spring)}
+  @keyframes wobbleIn{0%{transform:rotate(-3deg) scale(.9);opacity:0}60%{transform:rotate(2deg)}100%{transform:none}}
+  .chef{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:12px;border-radius:16px;border:2px dashed var(--sky);background:var(--bg);text-align:left;transition:all .3s var(--spring)}
+  .chef .ce{font-size:28px;transition:transform .4s var(--spring)}
+  .chef .ct{flex:1}
+  .chef .ct b{display:block;font-size:14px}
+  .chef .ct span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .chef .sw{flex:none;width:44px;height:26px;border-radius:99px;background:#c9d5ee;position:relative;transition:background .3s}
+  .chef .sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .35s var(--spring)}
+  .chef.on{border-style:solid;border-color:var(--blue);background:var(--ice)}
+  .chef.on .ce{transform:rotate(-12deg) scale(1.15)}
+  .chef.on .sw{background:var(--blue)}
+  .chef.on .sw i{transform:translateX(18px)}
+  .cof{margin-top:8px;padding:10px 12px;border-radius:14px;background:var(--bg)}
+  .cof > b{font-size:14px}
+  .cr{display:flex;align-items:center;gap:6px;margin-top:6px}
+  .cr > span{font-size:12px;color:var(--muted);font-weight:700;width:56px}
+  .cr em{font-style:normal;font-size:12px;font-weight:700;color:var(--blue-d);margin-left:4px}
+  .opt.sm{padding:5px 12px}
+  .bean{border:0;background:none;padding:2px;font-size:20px;filter:grayscale(1);opacity:.35;transition:all .25s var(--spring)}
+  .bean.on{filter:none;opacity:1;transform:scale(1.1)}
   .sendbar{position:sticky;bottom:calc(84px + var(--safe-b));margin-top:16px;z-index:4}
   .send{width:100%;border:0;border-radius:18px;padding:16px;font-weight:800;font-size:17px;background:var(--yellow);color:var(--navy);
     box-shadow:0 8px 0 #d9a900,0 14px 26px rgba(14,26,58,.2);transition:all .2s}
@@ -366,13 +387,13 @@
         </svg>
       </div>
       <div class="dish"><div class="em">🍜</div><div class="tx"><b>Mini ramen</b>
-        <span class="what">Japońska zupa: wyrazisty, aromatyczny bulion z makaronem, jajkiem, dymką i dodatkami.</span>
+        <span class="what">Japońska zupa: wyrazisty, aromatyczny bulion z makaronem i dodatkami – kukurydzą, sezamem, dymką, pak choi i wysmażonym mięskiem. Ostrość wybierasz sam.</span>
         <span class="fun">Mały, ale wariat. Siorbanie mile widziane – w Japonii to komplement.</span></div></div>
       <div class="dish"><div class="em">🥣</div><div class="tx"><b>Zupa Szymek<span class="tag">HIT</span></b>
         <span class="what">Autorska zupa domu – przepis zna tylko szef kuchni.</span>
         <span class="fun">Receptura ściśle tajna. Nie pytaj, po prostu jedz.</span></div></div>
       <div class="dish"><div class="em">🍲</div><div class="tx"><b>Gulasz z kurczaka</b>
-        <span class="what">Kawałki kurczaka duszone w kremowym, śmietanowym sosie ze szpinakiem. Do tego ryż i młode ziemniaczki.</span>
+        <span class="what">Kawałki kurczaka duszone w kremowym, śmietanowym sosie ze szpinakiem. Do wyboru ryż albo ziemniaki i surówka: coleslaw lub ogórek.</span>
         <span class="fun">Dokładka obowiązkowa. Spodnie z gumką – zalecane.</span></div></div>
     </div>
 
@@ -398,9 +419,9 @@
       <div class="dish"><div class="em">🥨</div><div class="tx"><b>Przekąski słone</b>
         <span class="what">Chipsy, paluszki, orzeszki.</span>
         <span class="fun">Chrupie się samo. Ręka sama sięga.</span></div></div>
-      <div class="dish"><div class="em">🥤</div><div class="tx"><b>Napoje</b>
-        <span class="what">Woda, soki, napoje gazowane, kawa i herbata.</span>
-        <span class="fun">Nawadniamy się jak dorośli.</span></div></div>
+      <div class="dish"><div class="em">☕</div><div class="tx"><b>Napoje i kawa</b>
+        <span class="what">Kawa: cappuccino, flat white, czarna lub latte macchiato – w rozmiarze S, M albo L i z mocą do wyboru. Do tego woda, soki, napoje gazowane i herbata.</span>
+        <span class="fun">Moc 5/5 tylko dla tych, którzy chcą jutro wstać o 5:00.</span></div></div>
     </div>
 
     <div class="course c3 reveal">
@@ -416,16 +437,16 @@
         </svg>
       </div>
       <div class="dish"><div class="em">🌭</div><div class="tx"><b><span class="flag">🇺🇸</span>Hot dog amerykański</b>
-        <span class="what">Amerykański klasyk: miękka bułka, gorąca parówka, ketchup, musztarda i chrupiąca cebulka prażona.</span>
+        <span class="what">Amerykański klasyk: miękka bułka z parówką lub kiełbasą bez osłonki, majonez, musztarda, cebulka prażona, szczypiorek i ogórek.</span>
         <span class="fun">Znika w trzech gryzach, wspomina się go długo.</span></div></div>
-      <div class="dish"><div class="em">🌮</div><div class="tx"><b><span class="flag">🇲🇽</span>Tacos</b>
-        <span class="what">Meksykańskie placki tortilli z doprawionym mięsem, salsą pomidorową, serem, kolendrą i limonką.</span>
-        <span class="fun">Je się rękami. Połowa i tak wyląduje na talerzu – taki urok.</span></div></div>
+      <div class="dish"><div class="em">🫓</div><div class="tx"><b><span class="flag">🇲🇽</span>Gorditas</b>
+        <span class="what">Meksykańskie grube placki kukurydziane, rozcięte jak kieszonka i nadziewane – u nas gyrosem grochowym, sałatą, pomidorem, kapustą pekińską, kolendrą i cebulką prażoną.</span>
+        <span class="fun">„Gordita” znaczy „pulchniutka”. Po trzech sztukach zrozumiesz dlaczego.</span></div></div>
       <div class="dish"><div class="em">🥒</div><div class="tx"><b><span class="flag">🇵🇱</span>Zestaw polski</b>
-        <span class="what">Swojska kolacja jak u babci: chleb z masłem, wędliny, żółty ser, kiełbasa podsmażana z cebulką, jajka, ogórki kiszone i pomidor ze szczypiorkiem.</span>
+        <span class="what">Swojska kolacja jak u babci: polski chleb z masłem, szynka, pomidor i ogórek.</span>
         <span class="fun">Sprawdzony pewniak. Jak u babci, tylko bez pytań „a kiedy ślub?”.</span></div></div>
       <div class="dish"><div class="em">🥖</div><div class="tx"><b><span class="flag">🇻🇳</span>Bagietka wietnamska</b>
-        <span class="what">Bánh mì – wietnamska kanapka w chrupiącej bagietce: mięso, marynowana marchewka i rzodkiew, świeży ogórek, kolendra i chili.</span>
+        <span class="what">Bánh mì – wietnamska kanapka w chrupiącej bagietce: smażona łopatka, kolendra, prażona kukurydza i cebulka, ogórek świeży lub curry, marchewka i sos łagodny albo ostry.</span>
         <span class="fun">Francja i Wietnam w jednym gryzie. Chrupie tak, że słychać w drugim pokoju.</span></div></div>
     </div>
 
@@ -576,17 +597,20 @@ const GUESTS = [
 const guestBy = n => GUESTS.find(g => g.n === n) || {n, e:'🙂', c:'#eee'};
 
 // warianty dań: pierwsza grupa = ile / czy w ogóle
+// warianty dań: pierwsza grupa (p) = czy / ile; reszta to składniki
+const COFFEES = ['Cappuccino','Flat white','Black coffee','Latte macchiato'];
 const DISHES = [
   {id:'ramen', course:'Obiad', em:'🍜', name:'Mini ramen', groups:[
     {id:'p', l:'Porcja', one:true, o:['Nie, dzięki','Mała','Normalna']},
-    {id:'b', l:'Bulion', one:true, o:['Łagodny','Pikantny 🌶️']},
-    {id:'d', l:'Dodatki', o:['Jajko','Dymka','Kukurydza','Nori','Sezam','Chili']}]},
-  {id:'szymek', course:'Obiad', em:'🥣', name:'Zupa Szymek', groups:[
-    {id:'p', l:'Porcja', one:true, o:['Nie, dzięki','Mała','Normalna','Duża']},
+    {id:'o', l:'Poziom ostrości', one:true, o:['Bez ostrości','Łagodny','Średni','Ostry 🌶️','Ogień 🔥']},
+    {id:'d', l:'Składniki', o:['Kukurydza','Biały sezam','Prażona kukurydza','Szczypiorek (dymka)','Skarmelizowana cebulka','Pak choi (kapustka)','Wysmażona łopatka mielona']}]},
+  {id:'szymek', course:'Obiad', em:'🥣', name:'Zupa Szymek', joke:'Ej łakomczuchu, czy ty jesteś Szymek?! 🤨', groups:[
+    {id:'p', l:'', one:true, o:['Nie, dzięki','Poproszę 🥣']},
     {id:'d', l:'Do zupy', o:['Pieczywo','Grzanki']}]},
   {id:'gulasz', course:'Obiad', em:'🍲', name:'Gulasz z kurczaka', groups:[
     {id:'p', l:'Porcja', one:true, o:['Nie, dzięki','Mała','Normalna','Duża']},
-    {id:'s', l:'Dodatek', one:true, o:['Ryż','Ziemniaczki','Pół na pół']},
+    {id:'s', l:'Dodatek', one:true, o:['Ryż','Ziemniaki']},
+    {id:'u', l:'Surówka', o:['Coleslaw','Ogórek kiszony','Ogórek konserwowy']},
     {id:'x', l:'Sos', one:true, o:['Normalnie','Extra sos']},
     {id:'z', l:'Szpinak', one:true, o:['Ze szpinakiem','Bez szpinaku']}]},
   {id:'ciasto', course:'Podwieczorek', em:'🎂', name:'Ciasto', groups:[
@@ -597,29 +621,30 @@ const DISHES = [
   {id:'slone', course:'Podwieczorek', em:'🥨', name:'Przekąski słone', groups:[
     {id:'p', l:'Chcesz?', one:true, o:['Nie, dzięki','Tak']},
     {id:'d', l:'Co lubisz', o:['Chipsy','Paluszki','Orzeszki']}]},
-  {id:'napoje', course:'Podwieczorek', em:'🥤', name:'Napoje', groups:[
+  {id:'napoje', course:'Podwieczorek', em:'☕', name:'Napoje i kawa', groups:[
     {id:'p', l:'Chcesz?', one:true, o:['Nie, dzięki','Tak']},
-    {id:'d', l:'Do picia', o:['Woda','Woda gazowana','Sok','Cola / gazowane','Kawa','Herbata']},
-    {id:'k', l:'Kawa / herbata', one:true, o:['Bez dodatków','Z mlekiem','Z cukrem','Z mlekiem i cukrem']}]},
+    {id:'kawa', l:'Kawa', coffee:true, o:COFFEES},
+    {id:'d', l:'Inne napoje', o:['Woda','Woda gazowana','Sok','Cola / gazowane','Herbata']}]},
   {id:'hotdog', course:'Kolacja', em:'🌭', name:'Hot dog amerykański', groups:[
     {id:'p', l:'Ile sztuk', one:true, o:['Nie, dzięki','1','2','3']},
-    {id:'s', l:'Sosy', o:['Ketchup','Musztarda','Majonez']},
-    {id:'d', l:'Dodatki', o:['Cebulka prażona','Ogórek konserwowy','Jalapeño']}]},
-  {id:'tacos', course:'Kolacja', em:'🌮', name:'Tacos', groups:[
+    {id:'m', l:'W środku', one:true, o:['Parówka','Kiełbasa bez osłonki']},
+    {id:'d', l:'Dodatki', o:['Cebulka prażona','Szczypiorek']},
+    {id:'g', l:'Ogórek', one:true, o:['Konserwowy','Curry','Bez ogórka']},
+    {id:'mu', l:'Musztarda', one:true, o:['Łagodna','Ostra','Brak']},
+    {id:'s', l:'Sos bazowy', one:true, o:['Majonez','Bez majonezu']}]},
+  {id:'gorditas', course:'Kolacja', em:'🫓', name:'Gorditas', groups:[
     {id:'p', l:'Ile sztuk', one:true, o:['Nie, dzięki','1','2','3']},
-    {id:'m', l:'Mięso', one:true, o:['Wołowina mielona','Kurczak']},
-    {id:'d', l:'Dodatki', o:['Salsa','Ser','Kolendra','Limonka','Kwaśna śmietana','Sałata']},
-    {id:'o', l:'Ostrość', one:true, o:['Łagodne','Średnie','Ogień 🔥']}]},
+    {id:'d', l:'Nadzienie', o:['Gyros grochowy','Sałata','Kolendra','Pomidor','Kapusta pekińska','Cebulka prażona']}]},
   {id:'polski', course:'Kolacja', em:'🥒', name:'Zestaw polski', groups:[
     {id:'p', l:'Porcja', one:true, o:['Nie, dzięki','Mała','Normalna','Duża']},
-    {id:'k', l:'Kiełbasa', one:true, o:['Podsmażana z cebulką','Na zimno','Bez kiełbasy']},
-    {id:'d', l:'Na talerz', o:['Wędlina','Żółty ser','Jajko','Ogórek kiszony','Pomidor ze szczypiorkiem']},
-    {id:'c', l:'Pieczywo', one:true, o:['Chleb z masłem','Chleb ze smalcem','Bez pieczywa']}]},
+    {id:'d', l:'Na talerz', o:['Chleb polski','Masło','Szynka','Pomidor','Ogórek']}]},
   {id:'banhmi', course:'Kolacja', em:'🥖', name:'Bagietka wietnamska', groups:[
     {id:'p', l:'Ile', one:true, o:['Nie, dzięki','Pół','Cała']},
-    {id:'m', l:'Mięso', one:true, o:['Wieprzowina','Kurczak']},
-    {id:'d', l:'Dodatki', o:['Pikle z marchewki i rzodkwi','Ogórek','Kolendra','Chili','Majonez']}]}
+    {id:'d', l:'Do środka', o:['Łopatka smażona','Kolendra','Prażona kukurydza','Prażona cebulka','Ogórek świeży','Ogórek curry','Pasek marchewki']},
+    {id:'s', l:'Sos', o:['Łagodny','Ostry']}]}
 ];
+const CHEF = '👨‍🍳 wybór szefa kuchni';
+const hasCustom = d => d.groups.length > 1;
 const SKIP = 'Nie, dzięki';
 const OST = {new:'🔔 Nowe', cooking:'🔥 W kuchni', served:'✅ Wydane'};
 const OCYCLE = ['new','cooking','served'];
@@ -634,7 +659,7 @@ const DEFAULTS = [
   ['Owoce','','Podwieczorek'],['Chipsy','3 opak.','Podwieczorek'],['Paluszki','2 opak.','Podwieczorek'],['Orzeszki','1 opak.','Podwieczorek'],
   ['Woda','6 x 1,5 l','Napoje'],['Soki','4 l','Napoje'],['Napoje gazowane','4 x 2 l','Napoje'],['Kawa / herbata','','Napoje'],['Lód','1 worek','Napoje'],
   ['Bułki do hot dogów','12 szt.','Kolacja'],['Parówki','12 szt.','Kolacja'],['Musztarda, ketchup','','Kolacja'],['Cebulka prażona','1 opak.','Kolacja'],
-  ['Tortille','2 opak.','Kolacja'],['Mięso mielone','1 kg','Kolacja'],['Salsa','1 słoik','Kolacja'],['Limonki','3 szt.','Kolacja'],['Kolendra','2 pęczki','Kolacja'],
+  ['Placki kukurydziane (gorditas)','12 szt.','Kolacja'],['Gyros grochowy','1 kg','Kolacja'],['Sałata','1 szt.','Kolacja'],['Pomidory','1 kg','Kolacja'],['Kapusta pekińska','1 szt.','Kolacja'],['Kolendra','2 pęczki','Kolacja'],
   ['Wędliny','','Kolacja'],['Kiełbasa','1 kg','Kolacja'],['Ogórki kiszone','1 słoik','Kolacja'],['Chleb','1 bochenek','Kolacja'],
   ['Bagietki','4 szt.','Kolacja'],['Marchew + rzodkiew (pikle)','','Kolacja'],['Chili','2 szt.','Kolacja'],
   ['Talerzyki i kubeczki','','Inne'],['Serwetki','','Inne'],['Balony','','Inne']
@@ -964,11 +989,17 @@ function draftFor(g){
   }
   return drafts[g];
 }
+function coffeeText(k){ return Object.entries(k || {}).map(([n, v]) => `${n} ${v.r || 'M'} ☕${v.m || 3}/5`).join(', '); }
 function dishSummary(d, sel){
   const s = sel[d.id]; if(!s || !s.p) return '';
   if(s.p === SKIP) return SKIP;
   const parts = [s.p];
-  d.groups.slice(1).forEach(g => { const v = s[g.id]; if(Array.isArray(v) ? v.length : v) parts.push(Array.isArray(v) ? v.join(', ') : v); });
+  if(s.chef && hasCustom(d)) { parts.push(CHEF); return parts.join(' · '); }
+  d.groups.slice(1).forEach(g => {
+    const v = s[g.id];
+    if(g.coffee){ const t = coffeeText(v); if(t) parts.push(t); }
+    else if(Array.isArray(v) ? v.length : v) parts.push(Array.isArray(v) ? v.join(', ') : v);
+  });
   return parts.join(' · ');
 }
 function orderedDishes(sel){ return DISHES.filter(d => sel[d.id] && sel[d.id].p && sel[d.id].p !== SKIP); }
@@ -1003,13 +1034,26 @@ function renderOrderForm(){
     html += `<div class="dcard ${isOpen?'open':''}" data-d="${d.id}">
       <button class="dh" data-act="toggle"><span class="em">${d.em}</span><span class="t"><b>${d.name}</b><span class="sum ${sum && sum!==SKIP?'ok':''}">${sum ? esc(sum) : 'dotknij, żeby wybrać'}</span></span><span class="chev">⌄</span></button>
       <div class="db"><div><div class="inner">` +
+      (d.joke ? `<div class="joke">${d.joke}</div>` : '') +
       d.groups.map((gr, gi) => {
-        if(gi > 0 && (!s.p || s.p === SKIP)) return '';
-        return `<div class="og"><div class="gl">${gr.l}${gr.one?'':' <i>(możesz kilka)</i>'}</div><div class="opts">` +
+        const chosen = s.p && s.p !== SKIP;
+        if(gi > 0 && (!chosen || s.chef)) return '';
+        let chefBox = '';
+        if(gi === 0 && chosen && hasCustom(d)) chefBox =
+          `<button class="chef ${s.chef?'on':''}" data-act="chef"><span class="ce">👨‍🍳</span><span class="ct"><b>Zdaj się na szefa kuchni</b><span>${s.chef ? 'Szef dobierze najlepsze połączenie. Stuknij, żeby wybrać samemu.' : 'Wybierasz sam – stuknij, żeby oddać decyzję szefowi.'}</span></span><span class="sw"><i></i></span></button>`;
+        if(gr.coffee){
+          const k = s[gr.id] || {};
+          return `<div class="og"><div class="gl">${gr.l} <i>(możesz kilka)</i></div><div class="opts">` +
+            gr.o.map(o => `<button class="opt ${k[o]?'on':''}" data-act="coffee" data-o="${esc(o)}">☕ ${esc(o)}</button>`).join('') + `</div>` +
+            Object.keys(k).map(o => `<div class="cof"><b>${esc(o)}</b>
+              <div class="cr"><span>Rozmiar</span>${['S','M','L'].map(r => `<button class="opt sm ${k[o].r===r?'on':''}" data-act="csize" data-o="${esc(o)}" data-v="${r}">${r}</button>`).join('')}</div>
+              <div class="cr"><span>Moc</span>${[1,2,3,4,5].map(m => `<button class="bean ${m <= k[o].m ? 'on':''}" data-act="cpow" data-o="${esc(o)}" data-v="${m}">☕</button>`).join('')}<em>${k[o].m}/5</em></div></div>`).join('') + `</div>`;
+        }
+        return (gr.l ? `<div class="og"><div class="gl">${gr.l}${gr.one?'':' <i>(możesz kilka)</i>'}</div>` : '<div class="og">') + `<div class="opts">` +
           gr.o.map(o => {
             const on = gr.one ? s[gr.id] === o : (s[gr.id] || []).includes(o);
             return `<button class="opt ${on?'on':''} ${o===SKIP?'skip':''}" data-act="pick" data-g="${gr.id}" data-o="${esc(o)}">${esc(o)}</button>`;
-          }).join('') + `</div></div>`;
+          }).join('') + `</div></div>` + chefBox;
       }).join('') + `</div></div></div></div>`;
   });
   html += `<div class="ocourse">📝 Uwagi dla kuchni</div>
@@ -1041,12 +1085,27 @@ $('#orderForm').addEventListener('click', e => {
     if(gr.one){ s[gr.id] = s[gr.id] === o && gr.id !== 'p' ? undefined : o; }
     else { const a = s[gr.id] = s[gr.id] || []; const i = a.indexOf(o); if(i >= 0) a.splice(i,1); else a.push(o); }
     // przy pierwszym wyborze porcji ustaw rozsądne domyślne
-    if(gr.id === 'p' && o !== SKIP) d.groups.slice(1).forEach(x => { if(x.one && s[x.id] === undefined) s[x.id] = x.o[0]; });
+    if(gr.id === 'p' && o !== SKIP && s.chef === undefined && hasCustom(d)) s.chef = true;   // domyślnie: szef kuchni decyduje
     if(gr.id === 'p' && o === SKIP) { Object.keys(s).forEach(k => { if(k !== 'p') delete s[k]; }); openDish = null; }
     if(navigator.vibrate) navigator.vibrate(8);
     renderOrderForm();
     return;
   }
+  const d = card && DISHES.find(x => x.id === card.dataset.d);
+  if(!d) return;
+  const dr = draftFor(curGuest); const s = dr.sel[d.id] = dr.sel[d.id] || {};
+  if(el.dataset.act === 'chef'){
+    s.chef = !s.chef;
+    if(!s.chef) d.groups.slice(1).forEach(x => { if(x.one && s[x.id] === undefined) s[x.id] = x.o[0]; });
+    if(s.chef){ const r = el.getBoundingClientRect(); confetti(r.left + 30, r.top + r.height/2, 10, .7); }
+  }
+  const k = s.kawa = s.kawa || {}, o = el.dataset.o;
+  if(el.dataset.act === 'coffee'){ if(k[o]) delete k[o]; else k[o] = {r:'M', m:3}; }
+  if(el.dataset.act === 'csize') k[o].r = el.dataset.v;
+  if(el.dataset.act === 'cpow') k[o].m = +el.dataset.v;
+  if(!Object.keys(k).length) delete s.kawa;
+  if(navigator.vibrate) navigator.vibrate(8);
+  renderOrderForm();
 });
 $('#orderForm').addEventListener('input', e => {
   if(e.target.id !== 'oNote') return;
