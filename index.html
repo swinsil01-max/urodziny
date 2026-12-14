@@ -206,6 +206,7 @@
   .c2 .dish .em{background:#fff0f5}.c3 .dish .em{background:#eef1fb}
   .dish:hover .em,.dish:active .em{transform:rotate(-10deg) scale(1.1)}
   .dish .tx{flex:1}
+  .mph{margin:2px 0 10px;border-radius:18px;overflow:hidden;background:var(--ice);box-shadow:0 8px 20px -10px rgba(14,26,58,.35)}.mph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
   .dish .tx b{font-family:"Bricolage Grotesque";font-size:18px;font-weight:600;letter-spacing:-.2px}
   .dish .tx .what{display:block;font-size:13.5px;color:var(--navy);opacity:.8;margin-top:3px;line-height:1.45}
   .dish .tx .fun{display:block;font-size:13px;color:var(--blue-d);margin-top:4px;line-height:1.4;font-style:italic}
@@ -269,6 +270,9 @@
   .ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
   .ph .phc{position:absolute;right:8px;bottom:8px;font-size:9px;color:#fff;background:rgba(14,26,58,.45);padding:2px 6px;border-radius:99px;text-decoration:none;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ph figcaption{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(14,26,58,.55);padding:3px 8px;border-radius:99px;backdrop-filter:blur(4px)}
+  .dmenu{margin:0 2px 10px}.dmenu .what{display:block;font-size:13.5px;line-height:1.45;color:var(--navy);opacity:.85}.dmenu .fun{display:block;font-size:13px;color:var(--blue-d);margin-top:4px;line-height:1.4;font-style:italic}
+  .dcard .dh b .tag{font-size:9px}.dcard .dh b .flag{font-size:13px}
+  .what strong{font-weight:800;opacity:1}
   .ddesc{font-size:13.5px;line-height:1.45;color:var(--navy);opacity:.85;margin:0 2px 10px}
   .kinia{margin:0 0 10px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#ffe3ef,#fff3c4);font-size:14px;font-weight:700;animation:wobbleIn .6s var(--spring)}
   .kinia span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#d4467d;margin-bottom:3px}
@@ -445,7 +449,7 @@
         <span class="what">Chipsy, paluszki, orzeszki.</span>
         <span class="fun">Chrupie się samo. Ręka sama sięga.</span></div></div>
       <div class="dish" data-id="napoje"><div class="em">☕</div><div class="tx"><b>Napoje i kawa</b>
-        <span class="what">Kawa: Cappuccino, Flat White, Black Coffee lub Latte Macchiato – w rozmiarze S, M albo L i z mocą do wyboru. Do tego woda, soki, napoje gazowane i herbata.</span>
+        <span class="what">Kawa: <strong>Cappuccino</strong>, <strong>Flat White</strong>, <strong>Black Coffee</strong> lub <strong>Latte Macchiato</strong> – w rozmiarze S, M albo L i z mocą do wyboru. Do tego woda, soki, napoje gazowane i herbata.</span>
         <span class="fun">Moc 5/5 tylko dla tych, którzy chcą jutro wstać o 5:00.</span></div></div>
     </div>
 
@@ -462,10 +466,10 @@
         </svg>
       </div>
       <div class="dish" data-id="hotdog"><div class="em">🌭</div><div class="tx"><b><span class="flag">🇺🇸</span>Hot dog amerykański</b>
-        <span class="what">Amerykański klasyk: miękka bułka z parówką lub kiełbasą bez osłonki, majonez, musztarda, cebulka prażona, szczypiorek i ogórek.</span>
+        <span class="what">Amerykański klasyk: miękka bułka z parówką premium (100% mięsa) lub kiełbaską bez osłonki, majonez, musztarda, cebulka prażona, szczypiorek i ogórek.</span>
         <span class="fun">Znika w trzech gryzach, wspomina się go długo.</span></div></div>
-      <div class="dish" data-id="gorditas"><div class="em">🫓</div><div class="tx"><b><span class="flag">🇲🇽</span>Gorditas</b>
-        <span class="what">Meksykańskie grube placki tortilla, rozcięte jak kieszonka i nadziewane – u nas z gyrosem, świeżymi warzywami, kolendrą, limonką i sosem łagodnym albo pikantnym. Do wyboru miękki placek albo chrupiące taco.</span>
+      <div class="dish" data-id="gorditas"><div class="em">🫓</div><div class="tx"><b><span class="flag">🇲🇽</span>Gorditas / Tacos</b>
+        <span class="what">Meksykańskie grube placki tortilla, rozcięte jak kieszonka i nadziewane – u nas z gyrosem grochowym, świeżymi warzywami, kolendrą, limonką i sosem łagodnym albo pikantnym. Do wyboru miękki placek albo chrupiące taco.</span>
         <span class="fun">„Gordita” znaczy „pulchniutka”. Po trzech sztukach zrozumiesz dlaczego.</span></div></div>
       <div class="dish" data-id="polski"><div class="em">🥒</div><div class="tx"><b><span class="flag">🇵🇱</span>Zestaw polski</b>
         <span class="what">Swojska kolacja jak u babci: polski chleb z masłem, szynka, pomidor i ogórek.</span>
@@ -669,12 +673,12 @@ const DISHES = [
   {id:'hotdog', course:'Kolacja', em:'🌭', name:'Hot dog amerykański',
     kinia:'Dla Ciebie szef kuchni przygotował specjalną wersję, abyś mogła poczuć smak amerykańskiego street foodu 🇺🇸',
     groups:[
-      {id:'m', l:'W środku', one:true, o:['Parówka','Kiełbasa bez osłonki']},
+      {id:'m', l:'W środku', one:true, o:['Parówka premium (100% mięsa)','Kiełbaska bez osłonki']},
       {id:'d', l:'Dodatki', o:['Cebulka prażona','Szczypiorek']},
       {id:'g', l:'Ogórek', o:['Kiszony','Konserwowy','Konserwowy chilli','Curry']},
       {id:'mu', l:'Musztarda', one:true, o:['Łagodna','Ostra','Brak']},
       {id:'s', l:'Sos bazowy', one:true, o:['Majonez (rekomendowany) ⭐','Bez majonezu']}]},
-  {id:'gorditas', course:'Kolacja', em:'🫓', name:'Gorditas',
+  {id:'gorditas', course:'Kolacja', em:'🫓', name:'Gorditas / Tacos',
     kinia:'Dla Ciebie szef kuchni przygotował specjalną wersję, abyś mogła poczuć smak Meksyku 🇲🇽',
     groups:[
       {id:'t', l:'Placek', one:true, o:['Miękki placek gorditas','Chrupiące taco']},
@@ -1064,7 +1068,13 @@ function cleanSel(sel){
 }
 const anyOrdered = sel => DISHES.some(d => isOrdered(d, sel[d.id]));
 const menuDesc = {};
-document.querySelectorAll('#v-menu .dish[data-id]').forEach(el => { menuDesc[el.dataset.id] = el.querySelector('.what').textContent; });
+document.querySelectorAll('#v-menu .dish[data-id]').forEach(el => { menuDesc[el.dataset.id] = {t: el.querySelector('.tx > b').innerHTML, w: el.querySelector('.what').innerHTML, f: el.querySelector('.fun').innerHTML}; });
+document.querySelectorAll('#v-menu .dish[data-id]').forEach(el => {
+  if(!PHOTO_CREDITS[el.dataset.id]) return;
+  const f = document.createElement('figure'); f.className = 'mph';
+  f.innerHTML = `<img src="img/${el.dataset.id}.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()">`;
+  el.querySelector('.tx').prepend(f);
+});
 
 function renderOrders(){
   const orders = view().orders;
@@ -1097,7 +1107,7 @@ function renderOrderForm(){
     const chefOn = s.chef && hasCustom(d);
     const pc = PHOTO_CREDITS[d.id];
     let body = pc ? `<figure class="ph"><img src="img/${d.id}.jpg" alt="${esc(d.name)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>zdjęcie poglądowe</figcaption><a class="phc" href="${pc.u}" target="_blank" rel="noopener">© ${esc(pc.a)} · ${esc(pc.l)}</a></figure>` : '';
-    if(menuDesc[d.id]) body += `<p class="ddesc">${esc(menuDesc[d.id])}</p>`;
+    if(menuDesc[d.id]) body += `<div class="dmenu"><span class="what">${menuDesc[d.id].w}</span><span class="fun">${menuDesc[d.id].f}</span></div>`;
     if(d.kinia && curGuest === KINIA) body += `<div class="kinia"><span>✨ Specjalnie dla Ciebie</span>${d.kinia}</div>`;
     if(d.joke) body += `<div class="joke">${d.joke}</div>`;
     if(d.info && d.info.notFor !== curGuest) body += `<div class="info"><b>${d.info.b}</b>${d.info.d}</div>`;
@@ -1120,7 +1130,7 @@ function renderOrderForm(){
     if(hasCustom(d)) body += `<div class="chefwrap"><span class="bulb">💡 Rada</span><button class="chef ${chefOn?'on':''}" data-act="chef"><span class="ce">👨‍🍳</span><span class="ct"><b>Zdaj się na szefa kuchni</b><span>${chefOn ? 'Szef dobierze najlepsze połączenie. Stuknij, żeby wrócić do własnego wyboru.' : 'Nie możesz się zdecydować? Szef skomponuje najlepsze połączenie.'}</span></span><span class="sw"><i></i></span></button></div>`;
     if(isOrdered(d, s)) body += `<button class="clear" data-act="clear">✕ Nie chcę tego dania</button>`;
     html += `<div class="dcard ${isOpen?'open':''}" data-d="${d.id}">
-      <button class="dh" data-act="toggle"><span class="em">${d.em}</span><span class="t"><b>${d.name}</b><span class="sum ${sum?'ok':''}">${sum ? esc(sum) : 'dotknij, żeby wybrać'}</span></span><span class="chev">⌄</span></button>
+      <button class="dh" data-act="toggle"><span class="em">${d.em}</span><span class="t"><b>${menuDesc[d.id] ? menuDesc[d.id].t : d.name}</b><span class="sum ${sum?'ok':''}">${sum ? esc(sum) : 'dotknij, żeby wybrać'}</span></span><span class="chev">⌄</span></button>
       <div class="db"><div><div class="inner">${body}</div></div></div></div>`;
   });
   html += `<div class="ocourse">📝 Uwagi dla kuchni</div>
