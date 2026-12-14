@@ -13,3 +13,6 @@ Zdjęcia wybrane przez gospodarza z Pinteresta, przycięte i zmniejszone.
 | napoje | https://www.pinterest.com/pin/606930487304297238/ |
 | polski | https://www.pinterest.com/pin/1116329826382054208/ |
 | ramen | https://www.pinterest.com/pin/4594938374221870144/ |
+| slone | https://www.pinterest.com/pin/1031746595895166801/ |
+| szymek | https://www.pinterest.com/pin/405112928992751943/ |
+| slodkie | https://www.pinterest.com/pin/700943129551676496/ |
