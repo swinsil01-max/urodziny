@@ -272,6 +272,8 @@
   .dcard.open .dh .chev{transform:rotate(180deg)}
   .dcard .db{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--spring)}
   .dcard.open .db{grid-template-rows:1fr}
+  .dcard.noanim .db{transition:none}
+  .dcard{scroll-margin-top:calc(var(--hh,80px) + 8px)}
   .dcard .db > div{overflow:hidden}
   .dcard .db .inner{padding:0 12px 14px}
   .og .gl{font-size:12px;font-weight:700;color:var(--muted);margin:10px 2px 6px}
@@ -1219,7 +1221,14 @@ $('#orderForm').addEventListener('click', e => {
   const card = el.closest('.dcard');
   if(el.dataset.act === 'toggle'){
     openDish = openDish === card.dataset.d ? null : card.dataset.d;
-    document.querySelectorAll('.dcard').forEach(c => c.classList.toggle('open', c.dataset.d === openDish));
+    // poprzednia karta zwija się od razu (bez animacji), żeby strona nie „uciekała”
+    document.querySelectorAll('.dcard.open').forEach(c => { if(c !== card){ c.classList.add('noanim'); c.classList.remove('open'); } });
+    void document.body.offsetHeight;
+    document.querySelectorAll('.dcard.noanim').forEach(c => c.classList.remove('noanim'));
+    card.classList.toggle('open', openDish === card.dataset.d);
+    // nagłówek wybranego dania ustawia się na górze ekranu, pod paskiem aplikacji
+    const hh = $('header.top').offsetHeight + 8, top = card.getBoundingClientRect().top;
+    if(openDish || top < hh) window.scrollTo({top: Math.max(0, scrollY + top - hh), behavior: 'smooth'});
     return;
   }
   const d = card && DISHES.find(x => x.id === card.dataset.d);
