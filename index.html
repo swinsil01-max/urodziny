@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Urodziny</title>
+<title>Urodziny Dudusia</title>
 <meta name="theme-color" content="#2f6bff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Urodziny">
@@ -247,7 +247,8 @@
   .guests{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .guest{border:0;background:var(--card);border-radius:20px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;
     box-shadow:0 3px 12px rgba(14,26,58,.06);transition:all .3s var(--spring);position:relative}
-  .guest .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:26px;transition:transform .4s var(--spring)}
+  #welcome .wname{position:relative;z-index:2;font-family:"Bricolage Grotesque";font-weight:800;font-size:22px;letter-spacing:.5px;text-transform:uppercase;background:rgba(255,255,255,.18);padding:6px 16px;border-radius:99px;backdrop-filter:blur(6px);margin-bottom:-6px;animation:bounceIn .7s var(--spring) both}
+  .guest .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;transition:transform .4s var(--spring)}
   .guest .gn{font-weight:700;font-size:14px}
   .guest .gs{font-size:11px;color:var(--muted);font-weight:700}
   .guest .gs.sent{color:#0c8a63}
@@ -255,7 +256,7 @@
   .guest.on .gs{color:#9fb0d6}.guest.on .gs.sent{color:var(--mint)}
   .guest.on .av{transform:scale(1.12) rotate(-8deg)}
   .ordhead{display:flex;align-items:center;gap:10px;margin:20px 4px 10px}
-  .ordhead .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+  .ordhead .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px}
   .ordhead h3{margin:0;font-size:22px;letter-spacing:-.5px;flex:1}
   .ordhead small{font-size:12px;color:var(--muted);font-weight:700}
   .ocourse{font-family:"Bricolage Grotesque";font-weight:800;font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin:16px 6px 8px}
@@ -342,6 +343,47 @@
   .krow .cnt{font-family:"Bricolage Grotesque";font-weight:800;font-size:18px;color:var(--blue)}
   .krow ul{margin:4px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted);line-height:1.5}
   .krow ul li b{font-family:"DM Sans";font-size:13px;color:var(--navy)}
+  .av-img{overflow:hidden;padding:0;background:var(--gc);box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px var(--gc)}
+  .av-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .av.xs{width:24px!important;height:24px!important;font-size:13px!important;box-shadow:0 0 0 2px #fff}
+  .av.lg{width:54px!important;height:54px!important;font-size:28px!important}
+  .kwait{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;font-size:13px;color:var(--muted)}
+  .kwait.soft{margin-top:6px}
+  .kwg{display:inline-flex;align-items:center;gap:6px;background:var(--card);padding:3px 10px 3px 3px;border-radius:99px;font-weight:700;color:var(--navy);box-shadow:0 2px 8px rgba(14,26,58,.06)}
+  .kwg .av{display:grid;place-items:center;border-radius:50%}
+  .krounds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+  .kr{display:flex;align-items:center;gap:8px;border:0;border-radius:18px;padding:10px;background:var(--card);text-align:left;color:var(--navy);box-shadow:0 3px 10px rgba(14,26,58,.06);transition:transform .3s var(--spring)}
+  .kr i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ice);font-weight:800;font-size:13px;flex:none}
+  .kr span{font-family:"Bricolage Grotesque";font-weight:700;font-size:13px;line-height:1.15;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .kr small{display:block;font-family:"DM Sans";font-size:10px;font-weight:600;color:var(--muted)}
+  .kr.done{opacity:.55}.kr.done i{background:#d4f5e9;color:#0f8a5f}
+  .kr.cur i{background:#ffe1cc}
+  .kr.sel{background:var(--navy);color:#fff;transform:translateY(-2px);opacity:1}.kr.sel small{color:rgba(255,255,255,.65)}
+  .knote{background:var(--ice);border-radius:14px;padding:10px 12px;font-size:13px;margin:0 0 12px}.knote.done{background:#d4f5e9}
+  .ktodo{background:var(--card);border-radius:20px;padding:6px 12px;margin-bottom:16px;box-shadow:0 3px 12px rgba(14,26,58,.05)}
+  .ktd{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.ktd:first-child{border-top:0}
+  .ktd .em{font-size:22px}.ktd b{flex:1;font-family:"Bricolage Grotesque";font-size:15px}
+  .ktd .kav{display:flex}.ktd .kav .av{margin-left:-6px;display:grid;place-items:center;border-radius:50%}
+  .ktd .cnt{font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;color:var(--blue);min-width:34px;text-align:right}
+  .ktd.done{justify-content:center;color:var(--muted);font-weight:700}
+  .kcard{background:var(--card);border-radius:22px;margin-bottom:12px;overflow:hidden;box-shadow:0 6px 18px rgba(14,26,58,.07);border-left:6px solid var(--gc);animation:itemIn .45s var(--spring) both}
+  .kcard.served{opacity:.55}
+  .kch{display:flex;align-items:center;gap:12px;padding:14px 14px 12px;background:linear-gradient(90deg,color-mix(in srgb,var(--gc) 14%,#fff),#fff)}
+  .kch .av{display:grid;place-items:center;border-radius:50%;flex:none}
+  .kn{flex:1;min-width:0}.kn b{display:block;font-family:"Bricolage Grotesque";font-size:21px;font-weight:800;letter-spacing:-.3px}
+  .kn small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+  .kst{border:0;border-radius:99px;padding:8px 12px;font-weight:800;font-size:12px;white-space:nowrap;background:var(--ice);color:var(--navy)}
+  .kst.k-cooking{background:#ffe1cc;color:#b54708}.kst.k-served{background:#d4f5e9;color:#0f8a5f}
+  .kdishes{padding:4px 14px 12px}
+  .kd{padding:10px 0;border-top:1px dashed var(--line)}.kd:first-child{border-top:0}
+  .kdt{display:flex;align-items:center;gap:8px}.kdt span{font-size:20px}.kdt b{font-family:"Bricolage Grotesque";font-size:16px}
+  .kchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;padding-left:28px}
+  .kc{background:var(--ice);color:var(--navy);font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px}
+  .kc.chef{background:#fff3c4}
+  .kcard .tn{margin:0 14px 14px;padding:8px 10px;background:#fff3c4;border-radius:12px;font-size:13px}
+  .kfinish{display:block;width:100%;border:0;border-radius:22px;padding:16px;margin:16px 0 6px;background:linear-gradient(135deg,#19b37a,#0f8a5f);color:#fff;font-family:"Bricolage Grotesque";font-size:18px;font-weight:800;box-shadow:0 10px 24px -10px #0f8a5f}
+  .kfinish small{display:block;font-family:"DM Sans";font-size:12px;font-weight:600;opacity:.85;margin-top:2px}
+  .kback{display:block;width:100%;border:2px dashed var(--line);background:none;border-radius:18px;padding:12px;margin:14px 0;font-weight:700;color:var(--muted)}
   .ticket{position:relative;background:#fffdf4;border-radius:6px;padding:16px 16px 14px;margin-bottom:14px;box-shadow:0 6px 18px rgba(14,26,58,.08);
     animation:itemIn .45s var(--spring) both;font-size:14px}
   .ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:8px;
@@ -389,6 +431,7 @@
 <section id="welcome" hidden>
   <div class="balloons" id="balloons"></div>
   <div class="hat">🥳</div>
+  <div class="wname">Urodziny Dudusia</div>
   <h1 class="big display">30</h1>
   <h2>Trzydziecha!</h2>
   <p>Kolana już trzeszczą, ale imprezka będzie z przytupem. Zobacz menu i zamów, co tylko dusza zapragnie.</p>
@@ -401,7 +444,7 @@
 <header class="top">
   <div class="logo"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="6.5" ry="7.5" fill="#ffd23f"/><path d="M12 16.5l-1.4 2h2.8z" fill="#ffd23f"/><path d="M12 18.5c0 2 -1.5 2.5 -1 4.5" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/><ellipse cx="9.6" cy="6.5" rx="1.4" ry="2.2" fill="#fff" opacity=".7"/></svg></div>
   <div class="hl">
-    <h1>Urodziny</h1>
+    <h1>Urodziny Dudusia</h1>
     <p id="subtitle">Co dziś wcinamy</p>
   </div>
   <button class="sync" id="syncBtn" data-st="local" hidden><span class="dot"></span><span id="syncTxt"></span></button>
@@ -649,14 +692,17 @@ const ST = {
 const CYCLE = ['todo','bought','home','missing'];
 
 const GUESTS = [
-  {n:'Kinia',    e:'🌸', c:'#ffd6e7'},
-  {n:'Piotruś',  e:'🚀', c:'#d6e6ff'},
-  {n:'Viskul',   e:'🦊', c:'#ffe2cc'},
-  {n:'Gosieńka', e:'🌻', c:'#fff2b8'},
-  {n:'Adrianek', e:'🎸', c:'#d4f5e9'},
-  {n:'Duduś',    e:'🐻', c:'#ecdccf'}
+  {n:'Kinia',    e:'🌸', c:'#ff7eb3', img:'img/av/kinia.jpg'},
+  {n:'Piotruś',  e:'🚀', c:'#ff9f43', img:'img/av/piotrus.jpg'},
+  {n:'Viskul',   e:'🦊', c:'#8d6e4f', img:'img/av/viskul.jpg'},
+  {n:'Gosieńka', e:'🌻', c:'#e8a33d', img:'img/av/gosienka.jpg'},
+  {n:'Adrianek', e:'🎸', c:'#2f6bff', img:'img/av/adrianek.jpg'},
+  {n:'Duduś',    e:'🐻', c:'#ff6b2c', img:'img/av/dudus.jpg'}
 ];
-const guestBy = n => GUESTS.find(g => g.n === n) || {n, e:'🙂', c:'#eee'};
+const guestBy = n => GUESTS.find(g => g.n === n) || {n, e:'🙂', c:'#9aa5c0'};
+const avHTML = (g, cls = '') => g.img
+  ? `<span class="av av-img ${cls}" style="--gc:${g.c}"><img src="${g.img}" alt="${esc(g.n)}" onerror="this.replaceWith(document.createTextNode('${g.e}'))"></span>`
+  : `<span class="av ${cls}" style="--gc:${g.c};background:${g.c}">${g.e}</span>`;
 
 // warianty dań (bez pytania o porcje – danie trafia do zamówienia, gdy coś wybierzesz)
 const COFFEES = ['Cappuccino','Flat White','Black Coffee','Latte Macchiato'];
@@ -741,9 +787,9 @@ const clone = o => JSON.parse(JSON.stringify(o));
 /* ================= dane ================= */
 // stan = {items:[...], orders:{gość:{sel, note, at, st}}}
 function normState(s){
-  if(Array.isArray(s)) return {items:s, orders:{}};
-  if(!s || !Array.isArray(s.items)) return {items:mkDefaults(), orders:{}};
-  return {items:s.items, orders:s.orders || {}};
+  if(Array.isArray(s)) return {items:s, orders:{}, kitchen:{round:0}};
+  if(!s || !Array.isArray(s.items)) return {items:mkDefaults(), orders:{}, kitchen:{round:0}};
+  return {items:s.items, orders:s.orders || {}, kitchen:s.kitchen || {round:0}};
 }
 let cache = normState(lsGet(CACHE_KEY, null));
 let queue = lsGet(QUEUE_KEY, []);
@@ -753,12 +799,15 @@ const isGuest = () => !!(conn && conn.guest);
 
 function applyOps(state, ops){
   const out = clone(state);
+  if(!out.kitchen) out.kitchen = {round:0};
   for(const op of ops){
     if(op.t === 'add'){ if(!out.items.some(i => i.id === op.item.id)) out.items.push({...op.item}); }
     else if(op.t === 'set'){ const it = out.items.find(i => i.id === op.id); if(it) Object.assign(it, op.f); }
     else if(op.t === 'del'){ out.items = out.items.filter(i => i.id !== op.id); }
     else if(op.t === 'reset'){ out.items = clone(op.items); }
-    else if(op.t === 'order'){ out.orders[op.g] = clone(op.o); }
+    else if(op.t === 'order'){ const rs = out.orders[op.g] && out.orders[op.g].rs; out.orders[op.g] = clone(op.o); if(rs) out.orders[op.g].rs = rs; }
+    else if(op.t === 'rst'){ const o = out.orders[op.g]; if(o){ o.rs = o.rs || {}; o.rs[op.r] = op.s; } }
+    else if(op.t === 'kr'){ out.kitchen = {round: op.r}; }
     else if(op.t === 'ost'){ if(out.orders[op.g]) out.orders[op.g].st = op.s; }
     else if(op.t === 'odel'){ delete out.orders[op.g]; }
   }
@@ -821,6 +870,9 @@ function describe(ops){
   if(o.t === 'order') return `Zamówienie: ${o.g}`;
   if(o.t === 'ost') return `Kuchnia: ${o.g} – ${OST[o.s]}`;
   if(o.t === 'odel') return `Usunięto zamówienie: ${o.g}`;
+  if(o.t === 'rst') return `Kuchnia: ${o.g} (${o.r}) – ${OST[o.s]}`;
+  if(o.t === 'kr') return o.r < ROUNDS.length ? `Kuchnia: runda ${o.r + 1} – ${ROUNDS[o.r]}` : 'Kuchnia: wszystkie rundy wydane';
+  if(!o.f) return 'Zmiana';
   const it = view().items.find(i => i.id === o.id);
   return `${it ? it.name : 'Produkt'}: ${o.f.s ? ST[o.f.s].lbl : 'edycja'}`;
 }
@@ -1104,14 +1156,14 @@ function renderOrderForm(){
   $('#guests').innerHTML = GUESTS.map(g => {
     const o = orders[g.n];
     const st = o ? (o.st==='served' ? 'wydane ✅' : 'zamówione ✓') : 'jeszcze nic 🍽️';
-    return `<button class="guest ${curGuest===g.n?'on':''}" data-g="${esc(g.n)}"><span class="av" style="background:${g.c}">${g.e}</span><span class="gn">${esc(g.n)}</span><span class="gs ${o?'sent':''}">${st}</span></button>`;
+    return `<button class="guest ${curGuest===g.n?'on':''}" data-g="${esc(g.n)}">${avHTML(g)}<span class="gn">${esc(g.n)}</span><span class="gs ${o?'sent':''}">${st}</span></button>`;
   }).join('');
   const F = $('#orderForm');
   if(!curGuest){ F.innerHTML = ''; return; }
   const g = guestBy(curGuest), dr = draftFor(curGuest), sent = orders[curGuest];
   const changed = !sent || !sameJSON({sel:cleanSel(sent.sel||{}), note:sent.note||''}, {sel:cleanSel(dr.sel), note:dr.note.trim()});
   const any = anyOrdered(dr.sel);
-  let html = `<div class="ordhead"><span class="av" style="background:${g.c}">${g.e}</span><h3>Zamówienie: ${esc(g.n)}</h3>${sent?`<small>wysłane ${new Date(sent.at).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})}</small>`:''}</div>`;
+  let html = `<div class="ordhead">${avHTML(g)}<h3>Zamówienie: ${esc(g.n)}</h3>${sent?`<small>wysłane ${new Date(sent.at).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})}</small>`:''}</div>`;
   let course = '';
   DISHES.forEach(d => {
     if(d.course !== course){ course = d.course; html += `<div class="ocourse">${CAT_EMOJI[course]} ${course}</div>`; }
@@ -1215,43 +1267,94 @@ $('#orderForm').addEventListener('click', e => {
 });
 
 const plDania = n => n===1 ? 'danie' : (n%10>=2 && n%10<=4 && (n%100<12 || n%100>14)) ? 'dania' : 'dań';
+const ROUNDS = [...new Set(DISHES.map(d => d.course))];
+let kView = null, kSeen = null;
+const chipsOf = (d, sel) => {
+  const s0 = sel[d.id] || {};
+  if(s0.chef && hasCustom(d)) return [CHEF];
+  const out = [];
+  if(s0.want) out.push(d.want || 'Tak');
+  d.groups.forEach(g => {
+    const v = s0[g.id];
+    if(g.coffee) Object.entries(v || {}).forEach(([n, x]) => out.push(`☕ ${n} · ${x.r || 'M'} · moc ${x.m || 3}/5`));
+    else if(filled(v)) (Array.isArray(v) ? v : [v]).forEach(x => out.push(x));
+  });
+  return out;
+};
 function renderKitchen(){
-  const orders = view().orders;
+  const st = view(), orders = st.orders;
+  const cur = Math.min((st.kitchen && st.kitchen.round) || 0, ROUNDS.length);
+  if(kSeen !== cur){ kSeen = cur; kView = null; }
+  const vr = kView === null ? cur : kView;
   const names = GUESTS.map(g => g.n).filter(n => orders[n]).concat(Object.keys(orders).filter(n => !GUESTS.some(g => g.n === n)));
+  const missing = GUESTS.filter(g => !orders[g.n]);
   const K = $('#oKitchen');
-  if(!names.length){ K.innerHTML = `<div class="empty"><span class="big">👨‍🍳</span><b>Cisza w kuchni.</b><br>Jeszcze nikt nic nie zamówił.</div>`; return; }
-  const missing = GUESTS.filter(g => !orders[g.n]).map(g => g.n);
-  let html = `<div class="ohero"><h2 class="display">Na kuchnię 🔥</h2><p>${names.length} z ${GUESTS.length} gości zamówiło${missing.length?` · czekamy na: ${missing.map(esc).join(', ')}`:' – komplet!'}</p></div>`;
-  // podsumowanie per danie
-  html += `<div class="lbl">Do przygotowania (bez wydanych)</div><div class="ksum">`;
-  let anyRow = false;
-  DISHES.forEach(d => {
-    const who = names.filter(n => orders[n].st !== 'served' && isOrdered(d, (orders[n].sel || {})[d.id]));
-    if(!who.length) return;
-    anyRow = true;
-    const cnt = who.length;
-    html += `<div class="krow"><span class="em">${d.em}</span><div class="t"><b>${d.name}</b><ul>` +
-      who.map(n => `<li><b>${esc(n)}:</b> ${esc(dishSummary(d, orders[n].sel))}</li>`).join('') +
-      `</ul></div><span class="cnt">×${cnt}</span></div>`;
-  });
-  if(!anyRow) html += `<div class="empty" style="padding:16px">Wszystko wydane 🎉</div>`;
-  html += `</div><div class="lbl">Bloczki zamówień</div>`;
-  names.forEach(n => {
-    const o = orders[n], g = guestBy(n), list = orderedDishes(o.sel || {});
-    html += `<div class="ticket ${o.st==='served'?'served':''}"><div class="th"><span class="av" style="background:${g.c}">${g.e}</span>
-      <b>${esc(n)}<small>${o.at ? new Date(o.at).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}) : ''} · ${list.length} ${plDania(list.length)}</small></b>
-      <button class="kst" data-k="${o.st||'new'}" data-g="${esc(n)}">${OST[o.st||'new']}</button></div><ul>` +
-      (list.length ? list.map(d => `<li>${d.em} <b>${d.name}</b> – ${esc(dishSummary(d, o.sel))}</li>`).join('') : '<li>Nic nie zamówił(a) 🤷</li>') +
-      `</ul>${o.note ? `<div class="tn">📝 ${esc(o.note)}</div>` : ''}</div>`;
-  });
-  html += `<p class="hint" style="text-align:center">Stuknij status bloczka: Nowe → W kuchni → Wydane</p>`;
+  let html = `<div class="ohero"><h2 class="display">Na kuchnię 🔥</h2><p>${names.length} z ${GUESTS.length} gości zamówiło${missing.length ? '' : ' – komplet!'}</p></div>`;
+  if(missing.length) html += `<div class="kwait"><span>Czekamy na:</span>${missing.map(g => `<span class="kwg">${avHTML(g,'xs')}${esc(g.n)}</span>`).join('')}</div>`;
+  html += `<div class="krounds">` + ROUNDS.map((r, i) => {
+    const cls = i < cur ? 'done' : i === cur ? 'cur' : 'next';
+    const ic = i < cur ? '✓' : i === cur ? '🔥' : (i + 1);
+    return `<button class="kr ${cls} ${i === vr ? 'sel' : ''}" data-kr="${i}"><i>${ic}</i><span><small>Runda ${i + 1}</small>${r}</span></button>`;
+  }).join('') + `</div>`;
+  if(vr >= ROUNDS.length){
+    html += `<div class="empty"><span class="big">🎉</span><b>Wszystkie rundy wydane!</b><br>Kuchnia może odpocząć. Smacznego!</div>
+      <button class="kback" data-reopen="${ROUNDS.length - 1}">↩ Otwórz ponownie ostatnią rundę</button>`;
+    K.innerHTML = html; return;
+  }
+  const round = ROUNDS[vr], rd = DISHES.filter(d => d.course === round);
+  const isPast = vr < cur, isFuture = vr > cur;
+  const who = names.filter(n => rd.some(d => isOrdered(d, (orders[n].sel || {})[d.id])));
+  const rs = n => ((orders[n].rs || {})[round]) || 'new';
+  if(isPast) html += `<div class="knote done">✓ Ta runda jest zakończona – podgląd.</div>`;
+  if(isFuture) html += `<div class="knote">👀 Podgląd kolejnej rundy – kuchnia jeszcze jest na rundzie ${cur + 1}.</div>`;
+  if(!who.length){
+    html += `<div class="empty"><span class="big">🍽️</span><b>Nikt nic nie zamówił w tej rundzie</b><br>${names.length ? 'Można od razu przejść dalej.' : 'Jeszcze nikt nie złożył zamówienia.'}</div>`;
+  } else {
+    // ile czego ugotować (bez wydanych)
+    const todo = rd.map(d => ({d, ppl: who.filter(n => rs(n) !== 'served' && isOrdered(d, (orders[n].sel || {})[d.id]))})).filter(x => x.ppl.length);
+    if(!isPast){
+      html += `<div class="lbl">Do ugotowania</div><div class="ktodo">` + (todo.length ? todo.map(({d, ppl}) =>
+        `<div class="ktd"><span class="em">${d.em}</span><b>${esc(d.name)}</b><span class="kav">${ppl.map(n => avHTML(guestBy(n),'xs')).join('')}</span><span class="cnt">×${ppl.length}</span></div>`).join('')
+        : `<div class="ktd done">Wszystko z tej rundy wydane 🎉</div>`) + `</div>`;
+    }
+    html += `<div class="lbl">Zamówienia gości</div>`;
+    const order = [...who].sort((a, b) => (rs(a) === 'served') - (rs(b) === 'served'));
+    order.forEach(n => {
+      const o = orders[n], g = guestBy(n), sel = o.sel || {}, list = rd.filter(d => isOrdered(d, sel[d.id])), s1 = rs(n);
+      html += `<div class="kcard ${s1}" style="--gc:${g.c}">
+        <div class="kch">${avHTML(g,'lg')}<div class="kn"><b>${esc(n)}</b><small>${o.at ? 'zamówione ' + new Date(o.at).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}) + ' · ' : ''}${list.length} ${plDania(list.length)}</small></div>
+        ${isFuture ? '' : `<button class="kst k-${s1}" data-k="${s1}" data-g="${esc(n)}" data-r="${esc(round)}">${OST[s1]}</button>`}</div>
+        <div class="kdishes">` + list.map(d => `<div class="kd"><div class="kdt"><span>${d.em}</span><b>${esc(d.name)}</b></div><div class="kchips">${chipsOf(d, sel).map(c => `<span class="kc ${c === CHEF ? 'chef' : ''}">${esc(c)}</span>`).join('')}</div></div>`).join('') +
+        `</div>${o.note ? `<div class="tn">📝 ${esc(o.note)}</div>` : ''}</div>`;
+    });
+    const none = names.filter(n => !who.includes(n));
+    if(none.length) html += `<div class="kwait soft"><span>Nic w tej rundzie:</span>${none.map(n => `<span class="kwg">${avHTML(guestBy(n),'xs')}${esc(n)}</span>`).join('')}</div>`;
+  }
+  if(vr === cur){
+    const nxt = ROUNDS[cur + 1];
+    html += `<button class="kfinish" data-finish="${cur}">✅ Zakończ rundę ${cur + 1}: ${round}<small>${nxt ? 'Następnie: ' + nxt : 'To ostatnia runda'}</small></button>`;
+    html += `<p class="hint" style="text-align:center">Status gościa: stuknij 🔔 Nowe → 🔥 W kuchni → ✅ Wydane</p>`;
+  } else if(isPast){
+    html += `<button class="kback" data-reopen="${vr}">↩ Wróć do tej rundy</button>`;
+  }
   K.innerHTML = html;
 }
 $('#oKitchen').addEventListener('click', e => {
+  const r = e.target.closest('[data-kr]');
+  if(r){ kView = +r.dataset.kr; renderKitchen(); return; }
+  const f = e.target.closest('[data-finish]');
+  if(f){
+    const i = +f.dataset.finish;
+    if(!confirm(`Zakończyć rundę ${i + 1} (${ROUNDS[i]})? Zniknie z widoku kuchni.`)) return;
+    const b = f.getBoundingClientRect(); confetti(b.left + b.width/2, b.top, 40);
+    commit({t:'kr', r:i + 1}); window.scrollTo({top:0, behavior:'smooth'}); return;
+  }
+  const ro = e.target.closest('[data-reopen]');
+  if(ro){ commit({t:'kr', r:+ro.dataset.reopen}); return; }
   const b = e.target.closest('.kst'); if(!b) return;
   const next = OCYCLE[(OCYCLE.indexOf(b.dataset.k)+1) % OCYCLE.length];
-  if(next === 'served'){ const r = b.getBoundingClientRect(); confetti(r.left + r.width/2, r.top, 20); }
-  commit({t:'ost', g:b.dataset.g, s:next});
+  if(next === 'served'){ const q = b.getBoundingClientRect(); confetti(q.left + q.width/2, q.top, 20); }
+  commit({t:'rst', g:b.dataset.g, r:b.dataset.r, s:next});
 });
 $('#oseg').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; oMode=b.dataset.m; renderOrders(); });
 
