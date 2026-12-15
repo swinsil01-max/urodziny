@@ -307,7 +307,9 @@
   .instbar b{font-size:15px}
   #welcome .inst{margin-top:14px;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.15);color:#fff;font-weight:800;font-size:16px;padding:12px 24px;border-radius:999px;position:relative;z-index:2;animation:rise .6s .7s both}
   #welcome .ioshint{margin-top:14px;font-size:13px;opacity:.9;position:relative;z-index:2}
-  body.guest .nav-shop, body.guest #oseg{display:none !important}
+  body.guest .nav-kitchen, body.guest #v-kitchen{display:none !important}
+  nav.tabs button{position:relative}
+  .nb{position:absolute;top:2px;right:8px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#ff6b2c;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}
   .joke{margin:2px 0 8px;padding:10px 12px;border-radius:14px;background:#fff3c4;font-weight:700;font-size:14px;animation:wobbleIn .6s var(--spring)}
   @keyframes wobbleIn{0%{transform:rotate(-3deg) scale(.9);opacity:0}60%{transform:rotate(2deg)}100%{transform:none}}
   .chef{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:12px;border-radius:16px;border:2px dashed var(--sky);background:var(--bg);text-align:left;transition:all .3s var(--spring)}
@@ -524,9 +526,9 @@
           <path d="M14 34 l10 -3 l-3 10 z" fill="#ffd23f"/><path d="M96 100 l12 0 l-6 9z" fill="#ff6fa3"/>
         </svg>
       </div>
-      <div class="dish" data-id="hotdog"><div class="em">🌭</div><div class="tx"><b><span class="flag">🇺🇸</span>Hot dog amerykański</b>
+      <div class="dish" data-id="hotdog"><div class="em">🌭</div><div class="tx"><b><span class="flag">🇩🇪</span>Hot dog amerykański</b>
         <span class="what">Amerykański klasyk: miękka bułka z parówką premium (100% mięsa) lub kiełbaską bez osłonki, majonez, musztarda, cebulka prażona, szczypiorek i ogórek.</span>
-        <span class="fun">Znika w trzech gryzach, wspomina się go długo.</span></div></div>
+        <span class="fun">Znika w trzech gryzach, wspomina się go długo.<br>Ciekawostka: hot dog ma niemieckie korzenie! W XIX wieku niemieccy imigranci przywieźli do Ameryki swoje „frankfurterki”, a w 1867 roku Niemiec Charles Feltman zaczął sprzedawać je w bułce na Coney Island w Nowym Jorku.</span></div></div>
       <div class="dish" data-id="gorditas"><div class="em">🫓</div><div class="tx"><b><span class="flag">🇲🇽</span>Gorditas / Tacos</b>
         <span class="what">Meksykańskie grube placki tortilla, rozcięte jak kieszonka i nadziewane – u nas z gyrosem grochowym, świeżymi warzywami, kolendrą, limonką i sosem łagodnym albo pikantnym. Do wyboru miękki placek albo chrupiące taco.</span>
         <span class="fun">„Gordita” znaczy „pulchniutka”. Po trzech sztukach zrozumiesz dlaczego.</span></div></div>
@@ -548,10 +550,6 @@
 
   <!-- ============ ZAMÓWIENIA ============ -->
   <section id="v-order" class="view">
-    <div class="seg" id="oseg">
-      <button data-m="order" class="on">🛎️ Zamów</button>
-      <button data-m="kitchen">👨‍🍳 Kuchnia</button>
-    </div>
     <div id="oOrder">
       <div class="ohero">
         <h2 class="display">Kto zamawia? 🙋</h2>
@@ -560,79 +558,22 @@
       <div class="guests" id="guests"></div>
       <div id="orderForm"></div>
     </div>
-    <div id="oKitchen" hidden></div>
   </section>
 
-  <!-- ============ ZAKUPY ============ -->
-  <section id="v-shop" class="view">
-    <div class="hero">
-      <div class="k">Misja: zakupy</div>
-      <div class="num"><span id="progNum">0</span><small> / <span id="progAll">0</span></small></div>
-      <div class="msg" id="progMsg"></div>
-      <div class="bar"><i id="progBar"></i></div>
-      <svg class="cart" viewBox="0 0 120 110" aria-hidden="true">
-        <path d="M14 22h14l12 48h50l10-34H34" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="46" cy="86" r="8" fill="#fff"/><circle cx="84" cy="86" r="8" fill="#fff"/>
-        <circle cx="56" cy="26" r="11" fill="#ffd23f"/><rect x="66" y="12" width="16" height="26" rx="4" fill="#ff6fa3"/><path d="M84 36 q8 -22 16 -6" fill="#2fd4a3"/>
-        <path d="M56 15 v-10" stroke="#fff" stroke-width="2"/>
-      </svg>
-    </div>
-
-    <form class="addbox" id="addForm" autocomplete="off">
-      <input id="newName" placeholder="Co jeszcze kupić?" required>
-      <input id="newQty" placeholder="ile?">
-      <button class="plus" type="submit" aria-label="Dodaj">+</button>
-    </form>
-    <div class="addopts">
-      <div class="lbl">Kategoria</div>
-      <div class="chips" id="newCatChips"></div>
-      <div class="lbl">Sklep</div>
-      <div class="chips" id="newShopChips"></div>
-    </div>
-    <select id="newCat" hidden></select>
-
-    <div class="filters" id="filters"></div>
-    <div class="filters shops" id="shopFilters"></div>
-    <div id="list"></div>
-
-    <div class="legend">
-      <span><b style="border:2px solid #c9d5ee"></b>do kupienia</span>
-      <span><b style="background:var(--blue)"></b>kupione</span>
-      <span><b style="background:var(--mint)"></b>mam w domu</span>
-      <span><b style="background:var(--coral)"></b>brak w sklepie</span>
-      <span style="width:100%">👆 Stuknij kwadracik, żeby zmienić status. „⋯” – edycja i sklep.</span>
-    </div>
-
-    <div class="tools">
-      <button class="btn ghost" id="shareBtn">📤 Wyślij listę</button>
-      <button class="btn ghost" id="resetBtn">↺ Od nowa</button>
-      <button class="btn ghost" id="connOpen" style="flex-basis:100%">☁️ Wspólna lista (połączenie)</button>
-    </div>
+  <!-- ============ KUCHNIA ============ -->
+  <section id="v-kitchen" class="view">
+    <div id="oKitchen"></div>
+    <div class="tools"><button class="btn ghost" id="connOpen" style="flex-basis:100%">☁️ Połącz telefony (wspólne zamówienia)</button></div>
   </section>
+
 </main>
 
 <nav class="tabs" id="tabs">
   <span class="pill" id="pill"></span>
   <button data-v="menu" class="on"><span class="ic">🍕</span>Menu</button>
   <button data-v="order"><span class="ic">🛎️</span>Zamów</button>
-  <button data-v="shop" class="nav-shop"><span class="ic">🛒</span>Zakupy</button>
+  <button data-v="kitchen" class="nav-kitchen"><span class="ic">👨‍🍳</span>Kuchnia<b class="nb" id="kBadge" hidden></b></button>
 </nav>
-
-<!-- edit sheet -->
-<div class="sheet-bg" id="sheetBg"></div>
-<div class="sheet" id="sheet">
-  <h4>Edytuj produkt ✏️</h4>
-  <label>Nazwa</label><input id="eName">
-  <label>Ilość</label><input id="eQty">
-  <label>Kategoria</label><select id="eCat"></select>
-  <label>Sklep</label><div class="chips" id="eShop" style="flex-wrap:wrap"></div>
-  <label>Status</label>
-  <div class="stbtns" id="eSt"></div>
-  <div class="acts">
-    <button class="btn danger" id="eDel">🗑 Usuń</button>
-    <button class="btn" id="eSave">Zapisz</button>
-  </div>
-</div>
 
 <!-- connection sheet -->
 <div class="sheet-bg" id="cBg"></div>
@@ -951,151 +892,10 @@ function confetti(x, y, n = 18, spread = 1){
 }
 function bigConfetti(){ [0.2,0.5,0.8].forEach((f,i) => setTimeout(() => confetti(innerWidth*f, innerHeight*0.35, 40, 2.2), i*180)); }
 
-function renderAll(){ renderShop(); renderOrders(); }
-
-/* ================= zakupy ================= */
-function renderShop(){
-  const items = view().items;
-  const done = items.filter(i => i.s==='bought'||i.s==='home').length;
-  const pct = items.length ? done/items.length : 0;
-  $('#progNum').textContent = done; $('#progAll').textContent = items.length;
-  $('#progBar').style.width = (pct*100)+'%';
-  $('#progMsg').textContent =
-    pct === 0 ? 'Lodówka czeka. Ty też nie zwlekaj 🧊' :
-    pct < .25 ? 'Dobry start! Koszyk się rozgrzewa 🛒' :
-    pct < .5  ? 'Idzie jak burza (ta spokojniejsza) 🌤️' :
-    pct < .75 ? 'Połowa za nami, kręgosłup jeszcze trzyma 💪' :
-    pct < 1   ? 'Ostatnia prosta! Czuć już zapach gulaszu 🍲' :
-                'Wszystko ogarnięte! Czas na drzemkę 30+ 😴';
-  if(pct === 1 && prevPct < 1 && prevPct >= 0 && booted) bigConfetti();
-  prevPct = pct;
-
-  const inShop = items.filter(i => shopFilter==='all' || (shopFilter==='none' ? !i.shop : i.shop===shopFilter));
-  const counts = {all:inShop.length, todo:0, missing:0, done:0};
-  inShop.forEach(i => { if(i.s==='todo') counts.todo++; else if(i.s==='missing') counts.missing++; else counts.done++; });
-  const F = [['all','Wszystko'],['todo','Do kupienia'],['missing','Brak w sklepie'],['done','Załatwione']];
-  $('#filters').innerHTML = F.map(([k,l]) => `<button data-f="${k}" class="${filter===k?'on':''}">${l}<b>${counts[k]}</b></button>`).join('');
-
-  const open = i => i.s==='todo'||i.s==='missing';
-  const sc = id => items.filter(i => open(i) && (id==='none' ? !i.shop : i.shop===id)).length;
-  $('#shopFilters').innerHTML = `<button data-s="all" class="${shopFilter==='all'?'on':''}">🏪 Każdy sklep</button>` +
-    SHOPS.map(s => `<button data-s="${s.id}" class="${shopFilter===s.id?'on':''}">${s.l}<b>${sc(s.id)}</b></button>`).join('') +
-    `<button data-s="none" class="${shopFilter==='none'?'on':''}">Bez sklepu<b>${sc('none')}</b></button>`;
-
-  const vis = inShop.filter(i => filter==='all' || (filter==='done' ? (i.s==='bought'||i.s==='home') : i.s===filter));
-  let html;
-  if(!vis.length) html = filter==='todo'
-      ? `<div class="empty"><span class="big">🏆</span><b>Nic do kupienia.</b><br>Jesteś legendą zakupów.</div>`
-      : `<div class="empty"><span class="big">🫥</span>Pusto tu jak w lodówce w poniedziałek.</div>`;
-  else {
-    const order = {todo:0, missing:1, home:2, bought:3};
-    let idx = 0;
-    html = CATS.map(cat => {
-      const g = vis.filter(i => (CATS.includes(i.cat) ? i.cat : 'Inne') === cat).sort((a,b) => order[a.s]-order[b.s]);
-      if(!g.length) return '';
-      const left = g.filter(open).length;
-      return `<div class="group"><h3><span class="e">${CAT_EMOJI[cat]}</span>${cat}<small class="${left?'':'done'}">${left ? 'zostało '+left : '✓ gotowe'}</small></h3><ul class="items">` +
-        g.map(i => `<li data-id="${i.id}" data-s="${i.s}" style="--i:${idx++}" class="${i.id===popId?'pop':''}">
-          <button class="st" data-act="cycle" aria-label="Zmień status">${ST[i.s].ic}</button>
-          <div class="it" data-act="edit"><div class="nm">${esc(i.name)}${i.s==='missing'?'<span class="badge b-missing">brak</span>':''}${i.s==='home'?'<span class="badge b-home">w domu</span>':''}</div>${(i.qty||i.shop)?`<div class="meta">${i.qty?`<span>${esc(i.qty)}</span>`:''}${shopBadge(i.shop)}</div>`:''}</div>
-          <button class="more" data-act="edit" aria-label="Edytuj">⋯</button>
-        </li>`).join('') + `</ul></div>`;
-    }).join('');
-  }
-  const L = $('#list');
-  L.classList.toggle('anim', animateNext);
-  if(html !== lastHtml || animateNext){ L.innerHTML = html; lastHtml = html; }
-  animateNext = false; popId = null;
-}
-
-const catOpts = CATS.map(c => `<option>${c}</option>`).join('');
-$('#newCat').innerHTML = catOpts; $('#eCat').innerHTML = catOpts;
-$('#newCat').value = 'Inne';
-let newShop = '';
-function drawChips(){
-  $('#newCatChips').innerHTML = CATS.map(c => `<button type="button" data-c="${c}" class="${$('#newCat').value===c?'on':''}">${CAT_EMOJI[c]} ${c}</button>`).join('');
-  $('#newShopChips').innerHTML = `<button type="button" data-sh="" class="${newShop===''?'on':''}">Obojętnie</button>` +
-    SHOPS.map(s => `<button type="button" data-sh="${s.id}" class="${newShop===s.id?'on':''}">${s.l}</button>`).join('');
-}
-drawChips();
-$('#newCatChips').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; $('#newCat').value=b.dataset.c; drawChips(); });
-$('#newShopChips').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; newShop=b.dataset.sh; drawChips(); });
-
-$('#addForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const name = $('#newName').value.trim(); if(!name) return;
-  const nid = uid(); popId = nid;
-  commit({t:'add', item:{id:nid, name, qty:$('#newQty').value.trim(), cat:$('#newCat').value, s:'todo', shop:newShop}});
-  $('#newName').value=''; $('#newQty').value=''; toast('Dodano: '+name+' ✨'); $('#newName').focus();
-});
-
-$('#filters').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; animateNext = true; renderShop(); });
-$('#shopFilters').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; shopFilter=b.dataset.s; animateNext = true; renderShop(); });
-
-$('#list').addEventListener('click', e => {
-  const actEl = e.target.closest('[data-act]'); if(!actEl) return;
-  const id = actEl.closest('li').dataset.id;
-  const it = view().items.find(i => i.id===id); if(!it) return;
-  if(actEl.dataset.act==='cycle'){
-    if(navigator.vibrate) navigator.vibrate(15);
-    const next = CYCLE[(CYCLE.indexOf(it.s)+1) % CYCLE.length];
-    if(next === 'bought'){ const r = actEl.getBoundingClientRect(); confetti(r.left + r.width/2, r.top + r.height/2); }
-    popId = id;
-    commit({t:'set', id, f:{s: next}});
-  } else openSheet(it);
-});
-
-let eStatus, eShop;
-function openSheet(it){
-  editId = it.id; eStatus = it.s; eShop = it.shop || '';
-  $('#eName').value = it.name; $('#eQty').value = it.qty; $('#eCat').value = CATS.includes(it.cat) ? it.cat : 'Inne';
-  drawSt();
-  $('#sheet').classList.add('open'); $('#sheetBg').classList.add('open');
-}
-function drawSt(){
-  $('#eSt').innerHTML = CYCLE.map(k => `<button data-k="${k}" class="${eStatus===k?'on':''}">${ST[k].lbl}</button>`).join('');
-  $('#eShop').innerHTML = `<button data-sh="" class="${eShop===''?'on':''}">Obojętnie</button>` +
-    SHOPS.map(s => `<button data-sh="${s.id}" class="${eShop===s.id?'on':''}">${s.l}</button>`).join('');
-}
-function closeSheet(){ $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); editId=null; }
-$('#eSt').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; eStatus=b.dataset.k; drawSt(); });
-$('#eShop').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; eShop=b.dataset.sh; drawSt(); });
-$('#sheetBg').addEventListener('click', closeSheet);
-$('#eSave').addEventListener('click', () => {
-  if(!editId) return;
-  const f = {qty:$('#eQty').value.trim(), cat:$('#eCat').value, s:eStatus, shop:eShop};
-  const nm = $('#eName').value.trim(); if(nm) f.name = nm;
-  commit({t:'set', id:editId, f}); closeSheet();
-});
-$('#eDel').addEventListener('click', () => {
-  if(!editId) return;
-  if(!confirm('Usunąć „'+$('#eName').value+'”?')) return;
-  commit({t:'del', id:editId}); closeSheet(); toast('Usunięto');
-});
-
-$('#shareBtn').addEventListener('click', async () => {
-  const items = view().items.filter(i => i.s==='todo'||i.s==='missing');
-  const lines = ['🎂 Urodziny – lista zakupów',''];
-  [...SHOPS.map(s => ({id:s.id, l:s.l.toUpperCase()})), {id:'', l:'GDZIEKOLWIEK'}].forEach(s => {
-    const g = items.filter(i => (i.shop||'') === s.id);
-    if(!g.length) return;
-    lines.push('🏪 ' + s.l);
-    g.forEach(i => lines.push(`☐ ${i.name}${i.qty?' – '+i.qty:''}${i.s==='missing'?' (brak w sklepie)':''}`));
-    lines.push('');
-  });
-  const text = lines.join('\n');
-  try{
-    if(navigator.share) await navigator.share({title:'Lista zakupów', text});
-    else { await navigator.clipboard.writeText(text); toast('Skopiowano do schowka'); }
-  }catch(e){}
-});
-$('#resetBtn').addEventListener('click', () => {
-  if(!confirm('Zacząć od nowa z domyślną listą? Zmiany zostaną usunięte – także u drugiej osoby.')) return;
-  filter='all'; shopFilter='all'; animateNext = true; commit({t:'reset', items:mkDefaults()}); toast('Przywrócono');
-});
+function renderAll(){ renderOrders(); }
 
 /* ================= zamówienia ================= */
-let oMode = 'order', curGuest = null, openDish = null;
+let curGuest = null, openDish = null;
 try{ curGuest = sessionStorage.getItem('urodziny-gosc') || null; }catch(e){}
 const drafts = {};
 const sameJSON = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -1143,12 +943,15 @@ document.querySelectorAll('#v-menu .dish[data-id]').forEach(el => {
 });
 
 function renderOrders(){
-  const orders = view().orders;
-  const pending = Object.values(orders).filter(o => o.st !== 'served').length;
-  $('#oseg').innerHTML = `<button data-m="order" class="${oMode==='order'?'on':''}">🛎️ Zamów</button><button data-m="kitchen" class="${oMode==='kitchen'?'on':''}">👨‍🍳 Kuchnia${pending?`<b>${pending}</b>`:''}</button>`;
-  if(isGuest()) oMode = 'order';
-  $('#oOrder').hidden = oMode !== 'order'; $('#oKitchen').hidden = oMode !== 'kitchen';
-  if(oMode === 'order') renderOrderForm(); else renderKitchen();
+  renderOrderForm(); renderKitchen();
+  // plakietka na zakładce Kuchnia: ilu gości czeka na wydanie w bieżącej rundzie
+  const st = view(), cur = Math.min((st.kitchen && st.kitchen.round) || 0, ROUNDS.length);
+  let n = 0;
+  if(cur < ROUNDS.length){
+    const rd = DISHES.filter(d => d.course === ROUNDS[cur]);
+    Object.values(st.orders).forEach(o => { if(((o.rs || {})[ROUNDS[cur]] || 'new') !== 'served' && rd.some(d => isOrdered(d, (o.sel || {})[d.id]))) n++; });
+  }
+  $('#kBadge').hidden = !n; $('#kBadge').textContent = n;
 }
 
 function renderOrderForm(){
@@ -1363,7 +1166,6 @@ $('#oKitchen').addEventListener('click', e => {
   if(next === 'served'){ const q = b.getBoundingClientRect(); confetti(q.left + q.width/2, q.top, 20); }
   commit({t:'rst', g:b.dataset.g, r:b.dataset.r, s:next});
 });
-$('#oseg').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; oMode=b.dataset.m; renderOrders(); });
 
 /* ================= połączenie ================= */
 function guessRepo(){
@@ -1481,7 +1283,7 @@ $('#instW').addEventListener('click', doInstall); $('#instM').addEventListener('
 if(/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone()) $('#iosW').hidden = false;
 
 /* ================= zakładki ================= */
-const SUB = {menu:'Co dziś wcinamy', order:'Zamówienia gości', shop:'Lista zakupów'};
+const SUB = {menu:'Co dziś wcinamy', order:'Zamówienia gości', kitchen:'Kuchnia – wydawanie dań'};
 function movePill(){
   const b = $('nav.tabs button.on'), p = $('#pill');
   p.style.width = b.offsetWidth + 'px'; p.style.transform = `translateX(${b.offsetLeft - 6}px)`;
@@ -1491,8 +1293,7 @@ function showTab(v){
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('active', x.id==='v-'+v));
   $('#subtitle').textContent = SUB[v];
   movePill();
-  if(v === 'shop'){ animateNext = true; renderShop(); }
-  if(v === 'order') renderOrders();
+  if(v === 'order' || v === 'kitchen') renderOrders();
   document.documentElement.classList.toggle('snap', v === 'menu');
   window.scrollTo(0,0);
 }
