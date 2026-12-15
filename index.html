@@ -533,9 +533,9 @@
       <div class="dish" data-id="polski"><div class="em">🥒</div><div class="tx"><b><span class="flag">🇵🇱</span>Zestaw polski</b>
         <span class="what">Swojska kolacja jak u babci: polski chleb z masłem, szynka, pomidor i ogórek.</span>
         <span class="fun">Sprawdzony pewniak. Klasyka, która nigdy nie zawodzi.</span></div></div>
-      <div class="dish" data-id="banhmi"><div class="em">🥖</div><div class="tx"><b><span class="flag">🇻🇳</span>Bagietka wietnamska</b>
-        <span class="what">Bánh mì – wietnamska chrupiąca bagietka, królowa ulicznego street foodu: smażona łopatka, kolendra, prażona kukurydza i cebulka, ogórki, marchewka, limonka i sos łagodny albo ostry.</span>
-        <span class="fun">Ciekawostka: „bánh mì” ma własne hasło w Oxford English Dictionary – od 2011 roku. Kanapka z dyplomem!</span></div></div>
+      <div class="dish" data-id="nuggets"><div class="em">🍗</div><div class="tx"><b><span class="flag">🇺🇸</span>Nuggets z kurczaka</b>
+        <span class="what">Chrupiące kąski kurczaka w złocistej panierce – fast-foodowy klasyk do maczania w sosach: ketchup, BBQ, czosnkowy, słodko-kwaśny i inne.</span>
+        <span class="fun">Podwójne maczanie w sosie dozwolone. To urodziny, nie rozprawa sądowa.</span></div></div>
       <div class="dish" data-id="frytki"><div class="em">🍟</div><div class="tx"><b>Frytki z air fryera <span class="tag">DODATEK</span></b>
         <span class="what">Złociste, chrupiące frytki z air fryera – prawie bez tłuszczu. Dodatek do kolacji, pasuje do wszystkiego.</span>
         <span class="fun">Z air fryera, więc się nie liczą. Prawda?</span></div></div>
@@ -709,7 +709,7 @@ const avHTML = (g, cls = '') => g.img
 // warianty dań (bez pytania o porcje – danie trafia do zamówienia, gdy coś wybierzesz)
 const COFFEES = ['Cappuccino','Flat White','Black Coffee','Latte Macchiato'];
 const KINIA = 'Kinia';
-const PHOTO_CREDITS = {"ramen": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/4594938374221870144/"}, "gorditas": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/92957179805033218/"}, "banhmi": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/1069182767812912230/"}, "frytki": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/1135610862305858640/"}, "ciasto": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/529735974936130598/"}, "gulasz": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/601723200207589866/"}, "napoje": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/606930487304297238/"}, "polski": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/1116329826382054208/"}, "hotdog": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/376613587610185327/"}, "slone": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/1031746595895166801/"}, "szymek": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/405112928992751943/"}, "slodkie": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/700943129551676496/"}};
+const PHOTO_CREDITS = {"ramen": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/4594938374221870144/"}, "gorditas": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/92957179805033218/"}, "nuggets": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/670966044523028066/"}, "frytki": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/1135610862305858640/"}, "ciasto": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/529735974936130598/"}, "gulasz": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/601723200207589866/"}, "napoje": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/606930487304297238/"}, "polski": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/1116329826382054208/"}, "hotdog": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/376613587610185327/"}, "slone": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/1031746595895166801/"}, "szymek": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/405112928992751943/"}, "slodkie": {"a": "Pinterest", "l": "", "u": "https://www.pinterest.com/pin/700943129551676496/"}};
 const DISHES = [
   {id:'ramen', course:'Obiad', em:'🍜', name:'Mini ramen',
     info:{b:'Baza: Tantanmen', d:'Kremowa nuta sezamu i orzechów arachidowych z mixem jasnego i ciemnego miso tare.', notFor:KINIA},
@@ -748,12 +748,10 @@ const DISHES = [
       {id:'s', l:'Sosy', o:['Sos łagodny','Sos pikantny','Olejek chilli']}]},
   {id:'polski', course:'Kolacja', em:'🥒', name:'Zestaw polski', groups:[
       {id:'d', l:'Na talerz', o:['Chleb polski','Masło','Szynka','Pomidor','Ogórek']}]},
-  {id:'banhmi', course:'Kolacja', em:'🥖', name:'Bagietka wietnamska',
-    info:{b:'Baza: bagietka pszenna', d:'Chrupiąca z zewnątrz, puszysta w środku.'},
-    kinia:'Dla Ciebie szef kuchni przygotował specjalną wersję, abyś mogła poczuć smak wietnamskiego street foodu 🇻🇳',
+  {id:'nuggets', course:'Kolacja', em:'🍗', name:'Nuggets z kurczaka', want:'Poproszę 🍗',
+    kinia:'Dla Ciebie szef kuchni przygotował specjalną wersję, abyś mogła poczuć smak amerykańskiego fast foodu 🇺🇸',
     groups:[
-      {id:'d', l:'Do środka', o:['Łopatka smażona','Kolendra','Prażona kukurydza','Prażona cebulka','Ogórek świeży','Ogórek konserwowy','Ogórek curry','Marchewka julienne (cienkie wstążki)','Limonka (do skropienia)']},
-      {id:'s', l:'Sos', o:['Łagodny','Ostry']}]},
+      {id:'s', l:'Sosy do maczania', o:['Ketchup','BBQ','Czosnkowy','Słodko-kwaśny','Sweet chili','Musztardowo-miodowy']}]},
   {id:'frytki', course:'Kolacja', em:'🍟', name:'Frytki z air fryera (dodatek)', want:'Poproszę 🍟', groups:[]}
 ];
 const CHEF = '👨‍🍳 wybór szefa kuchni';

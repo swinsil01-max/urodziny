@@ -7,7 +7,7 @@ Zdjęcia wybrane przez gospodarza z Pinteresta, przycięte i zmniejszone.
 | gulasz | https://www.pinterest.com/pin/601723200207589866/ |
 | hotdog | https://www.pinterest.com/pin/376613587610185327/ |
 | gorditas | https://www.pinterest.com/pin/92957179805033218/ |
-| banhmi | https://www.pinterest.com/pin/1069182767812912230/ |
+| nuggets | https://www.pinterest.com/pin/670966044523028066/ |
 | frytki | https://www.pinterest.com/pin/1135610862305858640/ |
 | ciasto | https://www.pinterest.com/pin/529735974936130598/ |
 | napoje | https://www.pinterest.com/pin/606930487304297238/ |
