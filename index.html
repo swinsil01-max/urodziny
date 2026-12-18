@@ -387,6 +387,20 @@
   .kcard .tn{margin:0 14px 14px;padding:8px 10px;background:#fff3c4;border-radius:12px;font-size:13px}
   .kfinish{display:block;width:100%;border:0;border-radius:22px;padding:16px;margin:16px 0 6px;background:linear-gradient(135deg,#19b37a,#0f8a5f);color:#fff;font-family:"Bricolage Grotesque";font-size:18px;font-weight:800;box-shadow:0 10px 24px -10px #0f8a5f}
   .kfinish small{display:block;font-family:"DM Sans";font-size:12px;font-weight:600;opacity:.85;margin-top:2px}
+  .ostep{background:var(--card);border-radius:22px;padding:12px 14px;margin:0 0 14px;box-shadow:0 4px 14px rgba(14,26,58,.06)}
+  .ostep p{margin:8px 0 6px;font-size:14px;line-height:1.45}
+  .ostep .kwait{margin:0}
+  .osr{display:flex;gap:6px;flex-wrap:wrap}
+  .os{font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;background:var(--ice)}
+  .os.done{background:#d4f5e9;color:#0f8a5f}.os.cur{background:var(--blue);color:#fff}.os.lock{opacity:.6}
+  .onow{border:0;border-radius:99px;padding:9px 14px;background:var(--navy);color:#fff;font-weight:800;font-size:13px;margin-top:4px}
+  .opast{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#d4f5e9;border-radius:16px;padding:10px 12px;margin:14px 0 6px;font-size:13px}
+  .opast b{width:100%;font-family:"Bricolage Grotesque";font-size:15px;color:#0f8a5f}
+  .opast span{background:#fff;border-radius:99px;padding:3px 9px;font-weight:600}
+  .olock{display:flex;flex-direction:column;gap:2px;border:2px dashed var(--line);border-radius:18px;padding:12px 14px;margin:14px 0 6px;color:var(--muted);font-size:13px}
+  .olock b{font-family:"Bricolage Grotesque";font-size:16px;color:var(--navy)}
+  .oskip{display:block;width:100%;border:0;background:none;color:var(--muted);font-weight:700;padding:12px;margin-top:4px}
+  .kreset{display:block;width:100%;border:0;border-radius:18px;padding:12px;margin:22px 0 6px;background:#ffe3e3;color:#c92a2a;font-weight:800}
   .kback{display:block;width:100%;border:2px dashed var(--line);background:none;border-radius:18px;padding:12px;margin:14px 0;font-weight:700;color:var(--muted)}
   .ticket{position:relative;background:#fffdf4;border-radius:6px;padding:16px 16px 14px;margin-bottom:14px;box-shadow:0 6px 18px rgba(14,26,58,.08);
     animation:itemIn .45s var(--spring) both;font-size:14px}
@@ -483,7 +497,7 @@
         <span class="what">Autorska zupa domu – przepis zna tylko szef kuchni.</span>
         <span class="fun">Receptura ściśle tajna. Nie pytaj, po prostu jedz.</span></div></div>
       <div class="dish" data-id="gulasz"><div class="em">🍲</div><div class="tx"><b>Gulasz z kurczaka</b>
-        <span class="what">Kawałki kurczaka duszone w kremowym, śmietanowym sosie ze szpinakiem. Do wyboru ryż albo ziemniaki i surówka: coleslaw lub ogórek.</span>
+        <span class="what">Kawałki kurczaka duszone w kremowym, śmietanowym sosie ze szpinakiem. Do wyboru ryż albo ziemniaki i surówka: coleslaw, buraczki lub ogórek.</span>
         <span class="fun">Dokładka obowiązkowa. Spodnie z gumką – zalecane.</span></div></div>
     </div>
 
@@ -527,7 +541,7 @@
         </svg>
       </div>
       <div class="dish" data-id="hotdog"><div class="em">🌭</div><div class="tx"><b><span class="flag">🇩🇪</span>Hot dog amerykański</b>
-        <span class="what">Amerykański klasyk: miękka bułka z parówką premium (100% mięsa) lub kiełbaską bez osłonki, majonez, musztarda, cebulka prażona, szczypiorek i ogórek.</span>
+        <span class="what">Amerykański klasyk: miękka bułka z parówką premium (100% mięsa) lub kiełbaską bez osłonki, majonez, musztarda, sałata rzymska, cebulka prażona, szczypiorek i ogórek.</span>
         <span class="fun">Znika w trzech gryzach, wspomina się go długo.<br>Ciekawostka: hot dog ma niemieckie korzenie! W XIX wieku niemieccy imigranci przywieźli do Ameryki swoje „frankfurterki”, a w 1867 roku Niemiec Charles Feltman zaczął sprzedawać je w bułce na Coney Island w Nowym Jorku.</span></div></div>
       <div class="dish" data-id="gorditas"><div class="em">🫓</div><div class="tx"><b><span class="flag">🇲🇽</span>Gorditas / Tacos</b>
         <span class="what">Meksykańskie grube placki tortilla, rozcięte jak kieszonka i nadziewane – u nas z gyrosem grochowym, świeżymi warzywami, kolendrą, limonką i sosem łagodnym albo pikantnym. Do wyboru miękki placek albo chrupiące taco.</span>
@@ -536,7 +550,7 @@
         <span class="what">Swojska kolacja jak u babci: polski chleb z masłem, szynka, pomidor i ogórek.</span>
         <span class="fun">Sprawdzony pewniak. Klasyka, która nigdy nie zawodzi.</span></div></div>
       <div class="dish" data-id="nuggets"><div class="em">🍗</div><div class="tx"><b><span class="flag">🇺🇸</span>Nuggets z kurczaka</b>
-        <span class="what">Chrupiące kąski kurczaka w złocistej panierce – fast-foodowy klasyk do maczania w sosach: ketchup, BBQ, czosnkowy, słodko-kwaśny i inne.</span>
+        <span class="what">Chrupiące kąski kurczaka w złocistej panierce, z air fryera – fast-foodowy klasyk do maczania: autorski sos szefa kuchni albo ketchup.</span>
         <span class="fun">Podwójne maczanie w sosie dozwolone. To urodziny, nie rozprawa sądowa.</span></div></div>
       <div class="dish" data-id="frytki"><div class="em">🍟</div><div class="tx"><b>Frytki z air fryera <span class="tag">DODATEK</span></b>
         <span class="what">Złociste, chrupiące frytki z air fryera – prawie bez tłuszczu. Dodatek do kolacji, pasuje do wszystkiego.</span>
@@ -555,6 +569,7 @@
         <h2 class="display">Kto zamawia? 🙋</h2>
         <p>Wybierz siebie, potem swoje warianty dań.</p>
       </div>
+      <div id="oStep"></div>
       <div class="guests" id="guests"></div>
       <div id="orderForm"></div>
     </div>
@@ -657,13 +672,13 @@ const DISHES = [
     kinia:'Dla Ciebie szef kuchni przygotował specjalną wersję, abyś mogła spróbować smaku Japonii 🇯🇵',
     groups:[
       {id:'o', l:'Poziom ostrości', one:true, o:['Bez ostrości','Łagodny','Średni','Ostry 🌶️','Ogień 🔥']},
-      {id:'d', l:'Dodatki', o:['Prażona kukurydza','Szczypiorek (dymka)','Skarmelizowana cebulka','Pak choi (kapustka)','Łopatka mielona – wysmażona na chrupko, złocista i soczysta']},
+      {id:'d', l:'Dodatki', o:['Prażona kukurydza','Szczypiorek (dymka)','Skarmelizowana cebulka','Szpinak baby','Łopatka mielona – wysmażona na chrupko, złocista i soczysta']},
       {id:'f', l:'Wykończenie (finish)', o:['Biały sezam','Kiełki']}]},
   {id:'szymek', course:'Obiad', em:'🥣', name:'Zupa Szymek', joke:'Ej łakomczuchu, czy ty jesteś Szymek?! 🤨', want:'Poproszę 🥣', groups:[
       {id:'d', l:'Do zupy', o:['Pieczywo','Grzanki']}]},
   {id:'gulasz', course:'Obiad', em:'🍲', name:'Gulasz z kurczaka', groups:[
       {id:'s', l:'Dodatek', one:true, o:['Ryż','Ziemniaki']},
-      {id:'u', l:'Surówka', o:['Coleslaw','Ogórek kiszony','Ogórek konserwowy']},
+      {id:'u', l:'Surówka', o:['Coleslaw','Buraczki','Ogórek kiszony','Ogórek konserwowy']},
       {id:'x', l:'Sos (ze szpinakiem)', one:true, o:['Normalnie','Extra sos']}]},
   {id:'ciasto', course:'Podwieczorek', em:'🎂', name:'Ciasto', want:'Poproszę kawałek 🎂', groups:[]},
   {id:'slodkie', course:'Podwieczorek', em:'🍬', name:'Przekąski słodkie', groups:[
@@ -677,7 +692,7 @@ const DISHES = [
     kinia:'Dla Ciebie szef kuchni przygotował specjalną wersję, abyś mogła poczuć smak amerykańskiego street foodu 🇺🇸',
     groups:[
       {id:'m', l:'W środku', one:true, o:['Parówka premium (100% mięsa)','Kiełbaska bez osłonki']},
-      {id:'d', l:'Dodatki', o:['Cebulka prażona','Szczypiorek']},
+      {id:'d', l:'Dodatki', o:['Sałata rzymska','Cebulka prażona','Szczypiorek']},
       {id:'g', l:'Ogórek', o:['Kiszony','Konserwowy','Konserwowy chilli','Curry']},
       {id:'mu', l:'Musztarda', one:true, o:['Łagodna','Ostra','Brak']},
       {id:'s', l:'Sos bazowy', one:true, o:['Majonez (rekomendowany) ⭐','Bez majonezu']}]},
@@ -692,7 +707,7 @@ const DISHES = [
   {id:'nuggets', course:'Kolacja', em:'🍗', name:'Nuggets z kurczaka', want:'Poproszę 🍗',
     kinia:'Dla Ciebie szef kuchni przygotował specjalną wersję, abyś mogła poczuć smak amerykańskiego fast foodu 🇺🇸',
     groups:[
-      {id:'s', l:'Sosy do maczania', o:['Ketchup','BBQ','Czosnkowy','Słodko-kwaśny','Sweet chili','Musztardowo-miodowy']}]},
+      {id:'s', l:'Sosy do maczania', o:['Autorski sos szefa kuchni','Ketchup']}]},
   {id:'frytki', course:'Kolacja', em:'🍟', name:'Frytki z air fryera (dodatek)', want:'Poproszę 🍟', groups:[]}
 ];
 const CHEF = '👨‍🍳 wybór szefa kuchni';
@@ -728,9 +743,9 @@ const clone = o => JSON.parse(JSON.stringify(o));
 /* ================= dane ================= */
 // stan = {items:[...], orders:{gość:{sel, note, at, st}}}
 function normState(s){
-  if(Array.isArray(s)) return {items:s, orders:{}, kitchen:{round:0}};
-  if(!s || !Array.isArray(s.items)) return {items:mkDefaults(), orders:{}, kitchen:{round:0}};
-  return {items:s.items, orders:s.orders || {}, kitchen:s.kitchen || {round:0}};
+  if(Array.isArray(s)) return {items:s, orders:{}, kitchen:{round:0}, ostep:{round:0}};
+  if(!s || !Array.isArray(s.items)) return {items:mkDefaults(), orders:{}, kitchen:{round:0}, ostep:{round:0}};
+  return {items:s.items, orders:s.orders || {}, kitchen:s.kitchen || {round:0}, ostep:s.ostep || {round:0}, resetAt:s.resetAt || 0};
 }
 let cache = normState(lsGet(CACHE_KEY, null));
 let queue = lsGet(QUEUE_KEY, []);
@@ -741,6 +756,7 @@ const isGuest = () => !!(conn && conn.guest);
 function applyOps(state, ops){
   const out = clone(state);
   if(!out.kitchen) out.kitchen = {round:0};
+  if(!out.ostep) out.ostep = {round:0};
   for(const op of ops){
     if(op.t === 'add'){ if(!out.items.some(i => i.id === op.item.id)) out.items.push({...op.item}); }
     else if(op.t === 'set'){ const it = out.items.find(i => i.id === op.id); if(it) Object.assign(it, op.f); }
@@ -749,6 +765,8 @@ function applyOps(state, ops){
     else if(op.t === 'order'){ const rs = out.orders[op.g] && out.orders[op.g].rs; out.orders[op.g] = clone(op.o); if(rs) out.orders[op.g].rs = rs; }
     else if(op.t === 'rst'){ const o = out.orders[op.g]; if(o){ o.rs = o.rs || {}; o.rs[op.r] = op.s; } }
     else if(op.t === 'kr'){ out.kitchen = {round: op.r}; }
+    else if(op.t === 'ostep'){ if(op.force || op.r > out.ostep.round) out.ostep = {round: op.r}; }
+    else if(op.t === 'oreset'){ out.orders = {}; out.kitchen = {round:0}; out.ostep = {round:0}; out.resetAt = op.at; }
     else if(op.t === 'ost'){ if(out.orders[op.g]) out.orders[op.g].st = op.s; }
     else if(op.t === 'odel'){ delete out.orders[op.g]; }
   }
@@ -813,6 +831,8 @@ function describe(ops){
   if(o.t === 'odel') return `Usunięto zamówienie: ${o.g}`;
   if(o.t === 'rst') return `Kuchnia: ${o.g} (${o.r}) – ${OST[o.s]}`;
   if(o.t === 'kr') return o.r < ROUNDS.length ? `Kuchnia: runda ${o.r + 1} – ${ROUNDS[o.r]}` : 'Kuchnia: wszystkie rundy wydane';
+  if(o.t === 'ostep') return `Zamawianie: runda ${o.r + 1}`;
+  if(o.t === 'oreset') return 'Reset wszystkich zamówień';
   if(!o.f) return 'Zmiana';
   const it = view().items.find(i => i.id === o.id);
   return `${it ? it.name : 'Produkt'}: ${o.f.s ? ST[o.f.s].lbl : 'edycja'}`;
@@ -943,6 +963,7 @@ document.querySelectorAll('#v-menu .dish[data-id]').forEach(el => {
 });
 
 function renderOrders(){
+  autoAdvance();
   renderOrderForm(); renderKitchen();
   // plakietka na zakładce Kuchnia: ilu gości czeka na wydanie w bieżącej rundzie
   const st = view(), cur = Math.min((st.kitchen && st.kitchen.round) || 0, ROUNDS.length);
@@ -954,22 +975,75 @@ function renderOrders(){
   $('#kBadge').hidden = !n; $('#kBadge').textContent = n;
 }
 
+/* --- zamawianie krok po kroku: runda otwiera się 30 min po tym, jak wszyscy zamówią poprzednią --- */
+const OPEN_DELAY = 30 * 60 * 1000;
+const oRound = () => Math.min(((view().ostep || {}).round) || 0, ROUNDS.length - 1);
+const subAt = (o, r) => o && o.sub && o.sub[r];
+function stepInfo(){
+  const st = view(), r = oRound(), name = ROUNDS[r];
+  const done = GUESTS.filter(g => subAt(st.orders[g.n], name));
+  const all = done.length === GUESTS.length;
+  const lastAt = all ? Math.max(...done.map(g => st.orders[g.n].sub[name])) : 0;
+  return {r, name, done, all, openAt: lastAt + OPEN_DELAY, last: r >= ROUNDS.length - 1};
+}
+let advancing = -1, seenReset;
+function autoAdvance(){
+  const i = stepInfo();
+  if(i.all && !i.last && Date.now() >= i.openAt && advancing !== i.r){
+    advancing = i.r; commit({t:'ostep', r:i.r + 1}); toast(`🔔 Rusza zamawianie: ${ROUNDS[i.r + 1]}!`);
+  }
+}
+function renderStepBar(){
+  const i = stepInfo(), st = view();
+  let h = `<div class="ostep"><div class="osr">` + ROUNDS.map((r, k) =>
+    `<span class="os ${k < i.r ? 'done' : k === i.r ? 'cur' : 'lock'}">${k < i.r ? '✓' : k === i.r ? '🛎️' : '🔒'} ${r}</span>`).join('') + `</div>`;
+  if(!i.all){
+    const wait = GUESTS.filter(g => !subAt(st.orders[g.n], i.name));
+    h += `<p><b>Teraz zamawiamy: ${i.name}</b> · gotowe ${i.done.length}/${GUESTS.length}</p><div class="kwait">${wait.map(g => `<span class="kwg">${avHTML(g,'xs')}${esc(g.n)}</span>`).join('')}</div>`;
+  } else if(!i.last){
+    const min = Math.max(0, Math.ceil((i.openAt - Date.now()) / 60000));
+    h += `<p><b>Wszyscy zamówili ${i.name.toLowerCase()}! 🎉</b><br>${ROUNDS[i.r + 1]} otworzy się za <b>${min} min</b>.</p>` +
+      (isGuest() ? '' : `<button class="onow" id="oNow">⏩ Otwórz ${ROUNDS[i.r + 1].toLowerCase()} teraz</button>`);
+  } else h += `<p><b>Wszyscy zamówili – to była ostatnia runda 🎉</b></p>`;
+  $('#oStep').innerHTML = h + `</div>`;
+}
+setInterval(() => { autoAdvance(); if($('#v-order').classList.contains('active')) renderStepBar(); }, 20000);
+$('#oStep').addEventListener('click', e => {
+  if(!e.target.closest('#oNow')) return;
+  const i = stepInfo(); advancing = i.r; commit({t:'ostep', r:i.r + 1}); toast(`🔔 Rusza zamawianie: ${ROUNDS[i.r + 1]}!`);
+});
+
 function renderOrderForm(){
   const orders = view().orders;
+  const ra = view().resetAt || 0;
+  if(ra !== seenReset){ seenReset = ra; Object.keys(drafts).forEach(k => delete drafts[k]); }
+  renderStepBar();
+  const RN = ROUNDS[oRound()], RI = oRound();
   $('#guests').innerHTML = GUESTS.map(g => {
-    const o = orders[g.n];
-    const st = o ? (o.st==='served' ? 'wydane ✅' : 'zamówione ✓') : 'jeszcze nic 🍽️';
-    return `<button class="guest ${curGuest===g.n?'on':''}" data-g="${esc(g.n)}">${avHTML(g)}<span class="gn">${esc(g.n)}</span><span class="gs ${o?'sent':''}">${st}</span></button>`;
+    const o = orders[g.n], ok = subAt(o, RN);
+    const st = ok ? 'gotowe ✓' : 'czeka 🍽️';
+    return `<button class="guest ${curGuest===g.n?'on':''}" data-g="${esc(g.n)}">${avHTML(g)}<span class="gn">${esc(g.n)}</span><span class="gs ${ok?'sent':''}">${st}</span></button>`;
   }).join('');
   const F = $('#orderForm');
   if(!curGuest){ F.innerHTML = ''; return; }
   const g = guestBy(curGuest), dr = draftFor(curGuest), sent = orders[curGuest];
-  const changed = !sent || !sameJSON({sel:cleanSel(sent.sel||{}), note:sent.note||''}, {sel:cleanSel(dr.sel), note:dr.note.trim()});
-  const any = anyOrdered(dr.sel);
+  const doneHere = !!subAt(sent, RN);
+  const changed = !doneHere || !sameJSON({sel:cleanSel(sent.sel||{}), note:sent.note||''}, {sel:cleanSel(dr.sel), note:dr.note.trim()});
+  const any = DISHES.some(d => d.course === RN && isOrdered(d, dr.sel[d.id]));
   let html = `<div class="ordhead">${avHTML(g)}<h3>Zamówienie: ${esc(g.n)}</h3>${sent?`<small>wysłane ${new Date(sent.at).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})}</small>`:''}</div>`;
   let course = '';
   DISHES.forEach(d => {
-    if(d.course !== course){ course = d.course; html += `<div class="ocourse">${CAT_EMOJI[course]} ${course}</div>`; }
+    const ri = ROUNDS.indexOf(d.course);
+    if(d.course !== course){
+      course = d.course;
+      if(ri < RI){
+        const prev = DISHES.filter(x => x.course === course && isOrdered(x, ((sent && sent.sel) || {})[x.id]));
+        html += `<div class="opast"><b>✓ ${course}</b>${prev.length ? prev.map(x => `<span>${x.em} ${esc(x.name)}</span>`).join('') : '<span>bez zamówienia</span>'}</div>`;
+      } else if(ri > RI){
+        html += `<div class="olock">🔒 <b>${course}</b><span>${ri === RI + 1 ? `Otworzy się 30 min po tym, jak wszyscy zamówią ${RN.toLowerCase()}.` : 'Jeszcze chwila cierpliwości.'}</span></div>`;
+      } else html += `<div class="ocourse">${CAT_EMOJI[course]} ${course}</div>`;
+    }
+    if(ri !== RI) return;
     const s = dr.sel[d.id] || {};
     const sum = dishSummary(d, dr.sel);
     const isOpen = openDish === d.id;
@@ -1005,8 +1079,8 @@ function renderOrderForm(){
   html += `<div class="ocourse">📝 Uwagi dla kuchni</div>
     <textarea class="note" id="oNote" placeholder="np. alergia na orzechy, bez cebuli, dużo sosu…">${esc(dr.note)}</textarea>
     <div class="sendbar"><button class="send ${changed&&any?'bell':''}" id="oSend" ${changed&&any?'':'disabled'}>
-      <span class="e">🛎️</span> ${!any ? 'Wybierz coś z menu' : sent ? (changed ? 'Wyślij zmiany na kuchnię' : 'Zamówienie jest w kuchni ✓') : 'Wyślij na kuchnię'}
-    </button></div>`;
+      <span class="e">🛎️</span> ${!any ? (doneHere ? 'Zamówienie jest w kuchni ✓' : 'Wybierz coś z menu') : doneHere ? (changed ? 'Wyślij zmiany na kuchnię' : 'Zamówienie jest w kuchni ✓') : 'Wyślij na kuchnię'}
+    </button></div>${doneHere ? '' : `<button class="oskip" id="oSkip">🙅 Nic nie chcę w tej rundzie</button>`}`;
   F.innerHTML = html;
 }
 
@@ -1064,13 +1138,28 @@ $('#orderForm').addEventListener('input', e => {
   const any = anyOrdered(draftFor(curGuest).sel);
   if(any){ b.disabled = false; b.innerHTML = `<span class="e">🛎️</span> ${sent ? 'Wyślij zmiany na kuchnię' : 'Wyślij na kuchnię'}`; }
 });
+function sendOrder(sel, dr){
+  const prev = view().orders[curGuest], RN = ROUNDS[oRound()];
+  const sub = {...((prev && prev.sub) || {})}; if(!sub[RN]) sub[RN] = Date.now();
+  commit({t:'order', g:curGuest, o:{sel, note:dr.note.trim(), at:Date.now(), st:'new', sub}});
+}
+$('#orderForm').addEventListener('click', e => {
+  if(!e.target.closest('#oSkip')) return;
+  const dr = draftFor(curGuest), RN = ROUNDS[oRound()];
+  DISHES.forEach(d => { if(d.course === RN) delete dr.sel[d.id]; });
+  const sel = cleanSel(dr.sel);
+  sendOrder(sel, dr);
+  drafts[curGuest] = {sel:clone(sel), note:dr.note.trim()};
+  renderOrderForm();
+  toast(`👌 ${curGuest} pomija rundę: ${RN}`);
+});
 $('#orderForm').addEventListener('click', e => {
   if(!e.target.closest('#oSend') || e.target.closest('#oSend').disabled) return;
   const dr = draftFor(curGuest);
   const sel = cleanSel(dr.sel);
   const r = e.target.closest('#oSend').getBoundingClientRect();
   confetti(r.left + r.width/2, r.top, 30, 1.5);
-  commit({t:'order', g:curGuest, o:{sel, note:dr.note.trim(), at:Date.now(), st:'new'}});
+  sendOrder(sel, dr);
   drafts[curGuest] = {sel:clone(sel), note:dr.note.trim()};
   renderOrderForm();
   toast(`🛎️ Zamówienie ${curGuest} poszło na kuchnię!`);
@@ -1108,7 +1197,7 @@ function renderKitchen(){
   }).join('') + `</div>`;
   if(vr >= ROUNDS.length){
     html += `<div class="empty"><span class="big">🎉</span><b>Wszystkie rundy wydane!</b><br>Kuchnia może odpocząć. Smacznego!</div>
-      <button class="kback" data-reopen="${ROUNDS.length - 1}">↩ Otwórz ponownie ostatnią rundę</button>`;
+      <button class="kback" data-reopen="${ROUNDS.length - 1}">↩ Otwórz ponownie ostatnią rundę</button><button class="kreset" data-reset>🗑 Resetuj wszystkie zamówienia</button>`;
     K.innerHTML = html; return;
   }
   const round = ROUNDS[vr], rd = DISHES.filter(d => d.course === round);
@@ -1142,14 +1231,20 @@ function renderKitchen(){
   }
   if(vr === cur){
     const nxt = ROUNDS[cur + 1];
+    html += `<div class="knote">🛎️ Goście zamawiają teraz: <b>${ROUNDS[oRound()]}</b> (gotowe ${stepInfo().done.length}/${GUESTS.length})</div>`;
     html += `<button class="kfinish" data-finish="${cur}">✅ Zakończ rundę ${cur + 1}: ${round}<small>${nxt ? 'Następnie: ' + nxt : 'To ostatnia runda'}</small></button>`;
     html += `<p class="hint" style="text-align:center">Status gościa: stuknij 🔔 Nowe → 🔥 W kuchni → ✅ Wydane</p>`;
   } else if(isPast){
     html += `<button class="kback" data-reopen="${vr}">↩ Wróć do tej rundy</button>`;
   }
+  html += `<button class="kreset" data-reset>🗑 Resetuj wszystkie zamówienia</button>`;
   K.innerHTML = html;
 }
 $('#oKitchen').addEventListener('click', e => {
+  if(e.target.closest('[data-reset]')){
+    if(!confirm('Na pewno usunąć WSZYSTKIE zamówienia gości i zacząć od rundy 1? Tego nie da się cofnąć.')) return;
+    commit({t:'oreset', at:Date.now()}); toast('🗑 Wszystkie zamówienia wyczyszczone'); window.scrollTo({top:0, behavior:'smooth'}); return;
+  }
   const r = e.target.closest('[data-kr]');
   if(r){ kView = +r.dataset.kr; renderKitchen(); return; }
   const f = e.target.closest('[data-finish]');
