@@ -411,6 +411,28 @@
    "sub": {
     "Obiad": 1797685918994
    }
+  },
+  "Viskul": {
+   "sel": {
+    "ramen": {
+     "o": "Średni",
+     "d": [
+      "Prażona cebulka",
+      "Aromatyczne grzyby mun",
+      "Skarmelizowana cebulka"
+     ],
+     "f": [
+      "Kiełki",
+      "Biały sezam"
+     ]
+    }
+   },
+   "note": "",
+   "at": 1797685925435,
+   "st": "new",
+   "sub": {
+    "Obiad": 1797685925435
+   }
   }
  },
  "kitchen": {
