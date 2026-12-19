@@ -541,10 +541,10 @@
         </svg>
       </div>
       <div class="dish" data-id="hotdog"><div class="em">🌭</div><div class="tx"><b><span class="flag">🇩🇪</span>Hot dog amerykański</b>
-        <span class="what">Amerykański klasyk: miękka bułka z parówką premium (100% mięsa) lub kiełbaską bez osłonki, majonez, musztarda, sałata rzymska, cebulka prażona, szczypiorek i ogórek.</span>
+        <span class="what">Amerykański klasyk: miękka bułka z parówką premium (100% mięsa) lub kiełbaską bez osłonki, majonez, musztarda, sałata rzymska, cebulka prażona, prażona kukurydza, szczypiorek i ogórek.</span>
         <span class="fun">Znika w trzech gryzach, wspomina się go długo.<br>Ciekawostka: hot dog ma niemieckie korzenie! W XIX wieku niemieccy imigranci przywieźli do Ameryki swoje „frankfurterki”, a w 1867 roku Niemiec Charles Feltman zaczął sprzedawać je w bułce na Coney Island w Nowym Jorku.</span></div></div>
       <div class="dish" data-id="gorditas"><div class="em">🫓</div><div class="tx"><b><span class="flag">🇲🇽</span>Gorditas / Tacos</b>
-        <span class="what">Meksykańskie grube placki tortilla, rozcięte jak kieszonka i nadziewane – u nas z gyrosem grochowym, świeżymi warzywami, kolendrą, limonką i sosem łagodnym albo pikantnym. Do wyboru miękki placek albo chrupiące taco.</span>
+        <span class="what">Meksykańskie grube placki tortilla, rozcięte jak kieszonka i nadziewane – u nas z gyrosem grochowym albo chrupiącym mięskiem mielonym, świeżymi warzywami, prażoną kukurydzą, ziołami na finish, kroplą limonki i sosem łagodnym albo pikantnym. Do wyboru miękki placek albo chrupiące taco.</span>
         <span class="fun">„Gordita” znaczy „pulchniutka”. Po trzech sztukach zrozumiesz dlaczego.</span></div></div>
       <div class="dish" data-id="polski"><div class="em">🥒</div><div class="tx"><b><span class="flag">🇵🇱</span>Zestaw polski</b>
         <span class="what">Swojska kolacja jak u babci: polski chleb z masłem, szynka, pomidor i ogórek.</span>
@@ -693,7 +693,7 @@ const DISHES = [
     kinia:'Dla Ciebie szef kuchni przygotował specjalną wersję, abyś mogła poczuć smak amerykańskiego street foodu 🇺🇸',
     groups:[
       {id:'m', l:'W środku', one:true, o:['Parówka premium (100% mięsa)','Kiełbaska bez osłonki']},
-      {id:'d', l:'Dodatki', o:['Sałata rzymska','Cebulka prażona','Szczypiorek']},
+      {id:'d', l:'Dodatki', o:['Sałata rzymska','Cebulka prażona','Prażona kukurydza','Szczypiorek']},
       {id:'g', l:'Ogórek', o:['Kiszony','Konserwowy','Konserwowy chilli','Curry']},
       {id:'mu', l:'Musztarda', one:true, o:['Łagodna','Ostra','Brak']},
       {id:'s', l:'Sos bazowy', one:true, o:['Majonez (rekomendowany) ⭐','Bez majonezu']}]},
@@ -701,7 +701,9 @@ const DISHES = [
     kinia:'Dla Ciebie szef kuchni przygotował specjalną wersję, abyś mogła poczuć smak Meksyku 🇲🇽',
     groups:[
       {id:'t', l:'Placek', one:true, o:['Miękki placek gorditas','Chrupiące taco']},
-      {id:'d', l:'Nadzienie', o:['Gyros grochowy','Sałata','Pomidor','Kapusta pekińska','Cebulka prażona','Szczypiorek','Natka pietruszki','Kolendra','Limonka (do skropienia)']},
+      {id:'b', l:'Baza „mięsna”', o:['Gyros grochowy','Mięsko mielone (łopatka z ramenu – wysmażona na chrupko)']},
+      {id:'d', l:'Dodatki', o:['Pomidor','Sałata rzymska','Cebulka prażona','Prażona kukurydza']},
+      {id:'f', l:'Finish', o:['Szczypiorek','Kolendra','Natka pietruszki','Mix wszystkiego','Limonka (kilka kropli)']},
       {id:'s', l:'Sosy', o:['Sos łagodny','Sos pikantny','Olejek chilli']}]},
   {id:'polski', course:'Kolacja', em:'🥒', name:'Zestaw polski', groups:[
       {id:'d', l:'Na talerz', o:['Chleb polski','Masło','Szynka','Pomidor','Ogórek']}]},
