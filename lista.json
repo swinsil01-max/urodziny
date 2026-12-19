@@ -493,14 +493,54 @@
      "d": [
       "Cola / gazowane"
      ]
+    },
+    "hotdog": {
+     "m": "Parówka premium (100% mięsa)",
+     "d": [
+      "Cebulka prażona",
+      "Szczypiorek"
+     ],
+     "g": [
+      "Kiszony",
+      "Konserwowy chilli"
+     ],
+     "mu": "Łagodna",
+     "s": "Majonez (rekomendowany) ⭐"
+    },
+    "gorditas": {
+     "t": "Chrupiące taco",
+     "b": [
+      "Mięsko mielone (łopatka z ramenu – wysmażona na chrupko)"
+     ],
+     "d": [
+      "Cebulka prażona",
+      "Pomidor"
+     ],
+     "f": [
+      "Mix wszystkiego"
+     ],
+     "s": [
+      "Sos łagodny",
+      "Olejek chilli"
+     ]
+    },
+    "nuggets": {
+     "s": [
+      "Autorski sos szefa kuchni"
+     ],
+     "want": true
+    },
+    "frytki": {
+     "want": true
     }
    },
    "note": "",
-   "at": 1797691055404,
+   "at": 1797701868846,
    "st": "new",
    "sub": {
     "Obiad": 1797685925435,
-    "Podwieczorek": 1797691055404
+    "Podwieczorek": 1797691055404,
+    "Kolacja": 1797701868846
    },
    "rs": {
     "Obiad": "served",
