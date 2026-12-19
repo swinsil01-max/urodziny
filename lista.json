@@ -457,14 +457,36 @@
       "Woda",
       "Sok"
      ]
+    },
+    "hotdog": {
+     "g": [
+      "Kiszony"
+     ],
+     "d": [
+      "Cebulka prażona",
+      "Szczypiorek"
+     ],
+     "mu": "Łagodna",
+     "s": "Majonez (rekomendowany) ⭐",
+     "m": "Parówka premium (100% mięsa)"
+    },
+    "nuggets": {
+     "want": true,
+     "s": [
+      "Ketchup"
+     ]
+    },
+    "frytki": {
+     "want": true
     }
    },
    "note": "",
-   "at": 1797691025469,
+   "at": 1797702230139,
    "st": "new",
    "sub": {
     "Obiad": 1797685918994,
-    "Podwieczorek": 1797691025469
+    "Podwieczorek": 1797691025469,
+    "Kolacja": 1797702230139
    },
    "rs": {
     "Obiad": "served",
