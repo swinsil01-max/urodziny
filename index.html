@@ -670,6 +670,7 @@ const DISHES = [
   {id:'ramen', course:'Obiad', em:'🍜', name:'Mini ramen',
     info:{b:'Baza: Tantanmen', d:'Kremowa nuta sezamu i orzechów arachidowych z mixem jasnego i ciemnego miso tare.', notFor:KINIA},
     kinia:'Dla Ciebie szef kuchni przygotował specjalną wersję, abyś mogła spróbować smaku Japonii 🇯🇵',
+    kiniaFixed:'Poproszę specjalną wersję 🍜',
     groups:[
       {id:'o', l:'Poziom ostrości', one:true, o:['Bez ostrości','Łagodny','Średni','Ostry 🌶️','Ogień 🔥']},
       {id:'d', l:'Dodatki', o:['Prażona kukurydza','Szczypiorek (dymka)','Skarmelizowana cebulka','Szpinak baby','Łopatka mielona – wysmażona na chrupko, złocista i soczysta']},
@@ -934,7 +935,7 @@ function dishSummary(d, sel){
   const s = sel[d.id]; if(!isOrdered(d, s)) return '';
   if(s.chef && hasCustom(d)) return CHEF;
   const parts = [];
-  if(s.want) parts.push(d.want || 'Tak');
+  if(s.want) parts.push(d.want || d.kiniaFixed || 'Tak');
   d.groups.forEach(g => {
     const v = s[g.id];
     if(g.coffee){ const t = coffeeText(v); if(t) parts.push(t); }
@@ -1047,15 +1048,17 @@ function renderOrderForm(){
     const s = dr.sel[d.id] || {};
     const sum = dishSummary(d, dr.sel);
     const isOpen = openDish === d.id;
-    const chefOn = s.chef && hasCustom(d);
+    const fixedK = !!(d.kiniaFixed && curGuest === KINIA);   // Kinia: bez wyboru składników, tylko specjalna wersja
+    const chefOn = s.chef && hasCustom(d) && !fixedK;
     const pc = PHOTO_CREDITS[d.id];
     let body = pc ? `<figure class="ph"><img src="img/${d.id}.jpg" alt="${esc(d.name)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>zdjęcie poglądowe</figcaption><a class="phc" href="${pc.u}" target="_blank" rel="noopener">© ${esc(pc.a)}${pc.l ? ' · ' + esc(pc.l) : ''}</a></figure>` : '';
     if(menuDesc[d.id]) body += `<div class="dmenu"><span class="what">${menuDesc[d.id].w}</span><span class="fun">${menuDesc[d.id].f}</span></div>`;
     if(d.kinia && curGuest === KINIA) body += `<div class="kinia"><span>✨ Specjalnie dla Ciebie</span>${d.kinia}</div>`;
     if(d.joke) body += `<div class="joke">${d.joke}</div>`;
     if(d.info && d.info.notFor !== curGuest) body += `<div class="info"><b>${d.info.b}</b>${d.info.d}</div>`;
-    if(d.want) body += `<button class="want ${s.want?'on':''}" data-act="want">${s.want ? '✓ ' : ''}${d.want}</button>`;
-    if(!chefOn) body += d.groups.map(gr => {
+    const wantL = fixedK ? d.kiniaFixed : d.want;
+    if(wantL) body += `<button class="want ${s.want?'on':''}" data-act="want">${s.want ? '✓ ' : ''}${wantL}</button>`;
+    if(!chefOn && !fixedK) body += d.groups.map(gr => {
       if(gr.coffee){
         const k = s[gr.id] || {};
         return `<div class="og"><div class="gl">${gr.l} <i>(możesz kilka)</i></div><div class="opts">` +
@@ -1070,7 +1073,7 @@ function renderOrderForm(){
           return `<button class="opt ${on?'on':''}" data-act="pick" data-g="${gr.id}" data-o="${esc(o)}">${esc(o)}</button>`;
         }).join('') + `</div></div>`;
     }).join('');
-    if(hasCustom(d)) body += `<div class="chefwrap"><span class="bulb">💡 Rada</span><button class="chef ${chefOn?'on':''}" data-act="chef"><span class="ce">👨‍🍳</span><span class="ct"><b>Zdaj się na szefa kuchni</b><span>${chefOn ? 'Szef dobierze najlepsze połączenie. Stuknij, żeby wrócić do własnego wyboru.' : 'Nie możesz się zdecydować? Szef skomponuje najlepsze połączenie.'}</span></span><span class="sw"><i></i></span></button></div>`;
+    if(hasCustom(d) && !fixedK) body += `<div class="chefwrap"><span class="bulb">💡 Rada</span><button class="chef ${chefOn?'on':''}" data-act="chef"><span class="ce">👨‍🍳</span><span class="ct"><b>Zdaj się na szefa kuchni</b><span>${chefOn ? 'Szef dobierze najlepsze połączenie. Stuknij, żeby wrócić do własnego wyboru.' : 'Nie możesz się zdecydować? Szef skomponuje najlepsze połączenie.'}</span></span><span class="sw"><i></i></span></button></div>`;
     if(isOrdered(d, s)) body += `<button class="clear" data-act="clear">✕ Nie chcę tego dania</button>`;
     html += `<div class="dcard ${isOpen?'open':''}" data-d="${d.id}">
       <button class="dh" data-act="toggle"><span class="em">${d.em}</span><span class="t"><b>${menuDesc[d.id] ? menuDesc[d.id].t : d.name}</b><span class="sum ${sum?'ok':''}">${sum ? esc(sum) : 'dotknij, żeby wybrać'}</span></span><span class="chev">⌄</span></button>
@@ -1115,7 +1118,7 @@ $('#orderForm').addEventListener('click', e => {
     if(gr.one){ s[gr.id] = s[gr.id] === o ? undefined : o; }
     else { const a = s[gr.id] = s[gr.id] || []; const i = a.indexOf(o); if(i >= 0) a.splice(i,1); else a.push(o); }
   }
-  if(act === 'want') s.want = !s.want;
+  if(act === 'want'){ if(d.kiniaFixed && curGuest === KINIA) dr.sel[d.id] = {want: !s.want}; else s.want = !s.want; }
   if(act === 'clear'){ dr.sel[d.id] = {}; }
   if(act === 'chef'){
     s.chef = !s.chef;
@@ -1172,7 +1175,7 @@ const chipsOf = (d, sel) => {
   const s0 = sel[d.id] || {};
   if(s0.chef && hasCustom(d)) return [CHEF];
   const out = [];
-  if(s0.want) out.push(d.want || 'Tak');
+  if(s0.want) out.push(d.want || d.kiniaFixed || 'Tak');
   d.groups.forEach(g => {
     const v = s0[g.id];
     if(g.coffee) Object.entries(v || {}).forEach(([n, x]) => out.push(`☕ ${n} · ${x.r || 'M'} · moc ${x.m || 3}/5`));
