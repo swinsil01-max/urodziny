@@ -387,13 +387,22 @@
       "Coleslaw"
      ],
      "x": "Normalnie"
+    },
+    "napoje": {
+     "kawa": {
+      "Latte Macchiato": {
+       "r": "M",
+       "m": 3
+      }
+     }
     }
    },
    "note": "",
-   "at": 1797687749160,
+   "at": 1797691661760,
    "st": "new",
    "sub": {
-    "Obiad": 1797685914617
+    "Obiad": 1797685914617,
+    "Podwieczorek": 1797691661760
    },
    "rs": {
     "Obiad": "served"
