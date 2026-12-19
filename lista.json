@@ -388,6 +388,29 @@
    "sub": {
     "Obiad": 1797685914617
    }
+  },
+  "Gosieńka": {
+   "sel": {
+    "ramen": {
+     "o": "Łagodny",
+     "d": [
+      "Prażona kukurydza",
+      "Szczypiorek (dymka)",
+      "Prażona cebulka",
+      "Łopatka mielona – wysmażona na chrupko, złocista i soczysta",
+      "Aromatyczne grzyby mun"
+     ],
+     "f": [
+      "Biały sezam"
+     ]
+    }
+   },
+   "note": "",
+   "at": 1797685918994,
+   "st": "new",
+   "sub": {
+    "Obiad": 1797685918994
+   }
   }
  },
  "kitchen": {
