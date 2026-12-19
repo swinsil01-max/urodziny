@@ -626,14 +626,27 @@
        "m": 3
       }
      }
+    },
+    "hotdog": {
+     "m": "Parówka premium (100% mięsa)",
+     "d": [
+      "Cebulka prażona",
+      "Szczypiorek"
+     ],
+     "mu": "Łagodna",
+     "g": [
+      "Curry"
+     ],
+     "s": "Majonez (rekomendowany) ⭐"
     }
    },
    "note": "",
-   "at": 1797691111128,
+   "at": 1797702340757,
    "st": "new",
    "sub": {
     "Obiad": 1797685941921,
-    "Podwieczorek": 1797691111128
+    "Podwieczorek": 1797691111128,
+    "Kolacja": 1797702340757
    },
    "rs": {
     "Obiad": "served",
