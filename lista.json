@@ -380,10 +380,17 @@
      "f": [
       "Biały sezam"
      ]
+    },
+    "gulasz": {
+     "s": "Ryż",
+     "u": [
+      "Coleslaw"
+     ],
+     "x": "Normalnie"
     }
    },
    "note": "",
-   "at": 1797685914617,
+   "at": 1797687749160,
    "st": "new",
    "sub": {
     "Obiad": 1797685914617
