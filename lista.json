@@ -405,7 +405,8 @@
     "Podwieczorek": 1797691661760
    },
    "rs": {
-    "Obiad": "served"
+    "Obiad": "served",
+    "Podwieczorek": "served"
    }
   },
   "Gosieńka": {
@@ -580,6 +581,9 @@
    "st": "new",
    "sub": {
     "Podwieczorek": 1797691758817
+   },
+   "rs": {
+    "Podwieczorek": "served"
    }
   }
  },
