@@ -417,13 +417,26 @@
       "Buraczki"
      ],
      "x": "Extra sos"
+    },
+    "napoje": {
+     "kawa": {
+      "Latte Macchiato": {
+       "r": "M",
+       "m": 3
+      }
+     },
+     "d": [
+      "Woda",
+      "Sok"
+     ]
     }
    },
    "note": "",
-   "at": 1797687835209,
+   "at": 1797691025469,
    "st": "new",
    "sub": {
-    "Obiad": 1797685918994
+    "Obiad": 1797685918994,
+    "Podwieczorek": 1797691025469
    }
   },
   "Viskul": {
