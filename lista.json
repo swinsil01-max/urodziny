@@ -1,0 +1,380 @@
+{
+ "items": [
+  {
+   "id": "9hb823q7",
+   "name": "Makaron ramen",
+   "qty": "4 opak.",
+   "cat": "Obiad",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "6ww06ifg",
+   "name": "Bulion / kości na wywar",
+   "qty": "1 kg",
+   "cat": "Obiad",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "715xh8nw",
+   "name": "Sos sojowy",
+   "qty": "1 butelka",
+   "cat": "Obiad",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "ani7msu1",
+   "name": "Jajka",
+   "qty": "10 szt.",
+   "cat": "Obiad",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "6rbp0y8h",
+   "name": "Dymka",
+   "qty": "2 pęczki",
+   "cat": "Obiad",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "4vvhe8f5",
+   "name": "Imbir",
+   "qty": "1 kawałek",
+   "cat": "Obiad",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "pelmtymj",
+   "name": "Składniki na zupę Szymek",
+   "qty": "",
+   "cat": "Obiad",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "5i20eko2",
+   "name": "Filet z kurczaka",
+   "qty": "1,5 kg",
+   "cat": "Obiad",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "hvapvb1m",
+   "name": "Śmietanka 30%",
+   "qty": "2 x 500 ml",
+   "cat": "Obiad",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "uj3yt8y2",
+   "name": "Szpinak świeży",
+   "qty": "300 g",
+   "cat": "Obiad",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "ph3qhcu2",
+   "name": "Czosnek",
+   "qty": "1 główka",
+   "cat": "Obiad",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "xku3z5j0",
+   "name": "Cebula",
+   "qty": "3 szt.",
+   "cat": "Obiad",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "cl8c572h",
+   "name": "Ryż",
+   "qty": "1 kg",
+   "cat": "Obiad",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "dm1eai5r",
+   "name": "Ziemniaki (młode / małe)",
+   "qty": "2 kg",
+   "cat": "Obiad",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "u3quetzs",
+   "name": "Ciasto / tort",
+   "qty": "1 szt.",
+   "cat": "Podwieczorek",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "e514lass",
+   "name": "Świeczki",
+   "qty": "1 opak.",
+   "cat": "Podwieczorek",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "zjyqg9ga",
+   "name": "Ciasteczka",
+   "qty": "2 opak.",
+   "cat": "Podwieczorek",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "zzzupw10",
+   "name": "Owoce",
+   "qty": "",
+   "cat": "Podwieczorek",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "la73w6r6",
+   "name": "Chipsy",
+   "qty": "3 opak.",
+   "cat": "Podwieczorek",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "pub034b3",
+   "name": "Paluszki",
+   "qty": "2 opak.",
+   "cat": "Podwieczorek",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "0w64cqtk",
+   "name": "Orzeszki",
+   "qty": "1 opak.",
+   "cat": "Podwieczorek",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "81j7bi5i",
+   "name": "Woda",
+   "qty": "6 x 1,5 l",
+   "cat": "Napoje",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "asferebd",
+   "name": "Soki",
+   "qty": "4 l",
+   "cat": "Napoje",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "ktn8qehu",
+   "name": "Napoje gazowane",
+   "qty": "4 x 2 l",
+   "cat": "Napoje",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "bn2aeahi",
+   "name": "Kawa / herbata",
+   "qty": "",
+   "cat": "Napoje",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "mj6eussl",
+   "name": "Lód",
+   "qty": "1 worek",
+   "cat": "Napoje",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "i2fdrwza",
+   "name": "Bułki do hot dogów",
+   "qty": "12 szt.",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "al8wjrdm",
+   "name": "Parówki",
+   "qty": "12 szt.",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "m2bf7gj9",
+   "name": "Musztarda, ketchup",
+   "qty": "",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "q2xjulza",
+   "name": "Cebulka prażona",
+   "qty": "1 opak.",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "ioay73ad",
+   "name": "Placki kukurydziane (gorditas)",
+   "qty": "12 szt.",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "up7ovgdu",
+   "name": "Gyros grochowy",
+   "qty": "1 kg",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "6nabpeed",
+   "name": "Sałata",
+   "qty": "1 szt.",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "2njxed5u",
+   "name": "Pomidory",
+   "qty": "1 kg",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "25kmpa8o",
+   "name": "Kapusta pekińska",
+   "qty": "1 szt.",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "ckogrmcb",
+   "name": "Kolendra",
+   "qty": "2 pęczki",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "uinddcrc",
+   "name": "Wędliny",
+   "qty": "",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "n5q9gnu3",
+   "name": "Kiełbasa",
+   "qty": "1 kg",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "2uvu5r27",
+   "name": "Ogórki kiszone",
+   "qty": "1 słoik",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "c140tza8",
+   "name": "Chleb",
+   "qty": "1 bochenek",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "1npj0jsw",
+   "name": "Bagietki",
+   "qty": "4 szt.",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "evtntnv0",
+   "name": "Marchew + rzodkiew (pikle)",
+   "qty": "",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "k4hk6f31",
+   "name": "Chili",
+   "qty": "2 szt.",
+   "cat": "Kolacja",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "5c9rpm0q",
+   "name": "Talerzyki i kubeczki",
+   "qty": "",
+   "cat": "Inne",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "ysyu3ats",
+   "name": "Serwetki",
+   "qty": "",
+   "cat": "Inne",
+   "s": "todo",
+   "shop": ""
+  },
+  {
+   "id": "4i2880g8",
+   "name": "Balony",
+   "qty": "",
+   "cat": "Inne",
+   "s": "todo",
+   "shop": ""
+  }
+ ],
+ "orders": {},
+ "kitchen": {
+  "round": 0
+ },
+ "ostep": {
+  "round": 0
+ },
+ "resetAt": 1797587207604
+}
