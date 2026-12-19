@@ -501,7 +501,8 @@
     "Podwieczorek": 1797691055404
    },
    "rs": {
-    "Obiad": "served"
+    "Obiad": "served",
+    "Podwieczorek": "cooking"
    }
   },
   "Piotruś": {
@@ -536,7 +537,7 @@
    },
    "rs": {
     "Obiad": "served",
-    "Podwieczorek": "cooking"
+    "Podwieczorek": "served"
    }
   },
   "Kinia": {
