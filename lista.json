@@ -662,14 +662,20 @@
      "d": [
       "Herbata"
      ]
+    },
+    "nuggets": {
+     "s": [
+      "Ketchup"
+     ]
     }
    },
    "note": "",
-   "at": 1797692831483,
+   "at": 1797702503253,
    "st": "new",
    "sub": {
     "Obiad": 1797685950001,
-    "Podwieczorek": 1797692831483
+    "Podwieczorek": 1797692831483,
+    "Kolacja": 1797702503253
    },
    "rs": {
     "Obiad": "served",
