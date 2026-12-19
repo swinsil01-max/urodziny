@@ -395,14 +395,29 @@
        "m": 3
       }
      }
+    },
+    "hotdog": {
+     "m": "Parówka premium (100% mięsa)",
+     "d": [
+      "Sałata rzymska",
+      "Cebulka prażona",
+      "Prażona kukurydza",
+      "Szczypiorek"
+     ],
+     "g": [
+      "Kiszony"
+     ],
+     "mu": "Łagodna",
+     "s": "Majonez (rekomendowany) ⭐"
     }
    },
    "note": "",
-   "at": 1797691661760,
+   "at": 1797702206446,
    "st": "new",
    "sub": {
     "Obiad": 1797685914617,
-    "Podwieczorek": 1797691661760
+    "Podwieczorek": 1797691661760,
+    "Kolacja": 1797702206446
    },
    "rs": {
     "Obiad": "served",
