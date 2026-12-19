@@ -433,6 +433,28 @@
    "sub": {
     "Obiad": 1797685925435
    }
+  },
+  "Piotruś": {
+   "sel": {
+    "ramen": {
+     "o": "Łagodny",
+     "d": [
+      "Prażona cebulka",
+      "Prażona kukurydza",
+      "Szczypiorek (dymka)",
+      "Łopatka mielona – wysmażona na chrupko, złocista i soczysta"
+     ],
+     "f": [
+      "Biały sezam"
+     ]
+    }
+   },
+   "note": "",
+   "at": 1797685941921,
+   "st": "new",
+   "sub": {
+    "Obiad": 1797685941921
+   }
   }
  },
  "kitchen": {
