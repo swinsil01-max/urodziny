@@ -451,7 +451,8 @@
     "Podwieczorek": 1797691025469
    },
    "rs": {
-    "Obiad": "served"
+    "Obiad": "served",
+    "Podwieczorek": "served"
    }
   },
   "Viskul": {
@@ -502,7 +503,7 @@
    },
    "rs": {
     "Obiad": "served",
-    "Podwieczorek": "cooking"
+    "Podwieczorek": "served"
    }
   },
   "Piotruś": {
