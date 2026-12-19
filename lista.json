@@ -553,6 +553,24 @@
    "rs": {
     "Obiad": "served"
    }
+  },
+  "Duduś": {
+   "sel": {
+    "napoje": {
+     "kawa": {
+      "Flat White": {
+       "r": "M",
+       "m": 3
+      }
+     }
+    }
+   },
+   "note": "",
+   "at": 1797691758817,
+   "st": "new",
+   "sub": {
+    "Podwieczorek": 1797691758817
+   }
   }
  },
  "kitchen": {
