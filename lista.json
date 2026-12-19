@@ -484,6 +484,9 @@
    "sub": {
     "Obiad": 1797685925435,
     "Podwieczorek": 1797691055404
+   },
+   "rs": {
+    "Obiad": "cooking"
    }
   },
   "Piotruś": {
@@ -515,6 +518,9 @@
    "sub": {
     "Obiad": 1797685941921,
     "Podwieczorek": 1797691111128
+   },
+   "rs": {
+    "Obiad": "served"
    }
   },
   "Kinia": {
