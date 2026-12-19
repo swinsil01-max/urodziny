@@ -410,12 +410,30 @@
      "mu": "Łagodna",
      "s": "Majonez (rekomendowany) ⭐"
     },
+    "gorditas": {
+     "t": "Miękki placek gorditas",
+     "b": [
+      "Gyros grochowy"
+     ],
+     "d": [
+      "Pomidor",
+      "Sałata rzymska",
+      "Cebulka prażona",
+      "Prażona kukurydza"
+     ],
+     "f": [
+      "Szczypiorek"
+     ],
+     "s": [
+      "Sos łagodny"
+     ]
+    },
     "frytki": {
      "want": true
     }
    },
    "note": "",
-   "at": 1797702289511,
+   "at": 1797702329239,
    "st": "new",
    "sub": {
     "Obiad": 1797685914617,
