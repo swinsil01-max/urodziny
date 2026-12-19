@@ -439,10 +439,17 @@
       "Kiełki",
       "Biały sezam"
      ]
+    },
+    "gulasz": {
+     "s": "Ryż",
+     "x": "Extra sos",
+     "u": [
+      "Buraczki"
+     ]
     }
    },
    "note": "",
-   "at": 1797685925435,
+   "at": 1797687889974,
    "st": "new",
    "sub": {
     "Obiad": 1797685925435
