@@ -459,13 +459,31 @@
      "u": [
       "Buraczki"
      ]
+    },
+    "slodkie": {
+     "d": [
+      "Czekolada",
+      "Owoce"
+     ]
+    },
+    "napoje": {
+     "kawa": {
+      "Cappuccino": {
+       "r": "L",
+       "m": 3
+      }
+     },
+     "d": [
+      "Cola / gazowane"
+     ]
     }
    },
    "note": "",
-   "at": 1797687889974,
+   "at": 1797691055404,
    "st": "new",
    "sub": {
-    "Obiad": 1797685925435
+    "Obiad": 1797685925435,
+    "Podwieczorek": 1797691055404
    }
   },
   "Piotruś": {
