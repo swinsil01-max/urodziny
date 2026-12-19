@@ -410,10 +410,17 @@
      "f": [
       "Biały sezam"
      ]
+    },
+    "gulasz": {
+     "s": "Ryż",
+     "u": [
+      "Buraczki"
+     ],
+     "x": "Extra sos"
     }
    },
    "note": "",
-   "at": 1797685918994,
+   "at": 1797687835209,
    "st": "new",
    "sub": {
     "Obiad": 1797685918994
