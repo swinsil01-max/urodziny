@@ -542,13 +542,19 @@
    "sel": {
     "ramen": {
      "want": true
+    },
+    "napoje": {
+     "d": [
+      "Herbata"
+     ]
     }
    },
    "note": "",
-   "at": 1797685950001,
+   "at": 1797692831483,
    "st": "new",
    "sub": {
-    "Obiad": 1797685950001
+    "Obiad": 1797685950001,
+    "Podwieczorek": 1797692831483
    },
    "rs": {
     "Obiad": "served"
