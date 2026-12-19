@@ -535,7 +535,8 @@
     "Podwieczorek": 1797691111128
    },
    "rs": {
-    "Obiad": "served"
+    "Obiad": "served",
+    "Podwieczorek": "cooking"
    }
   },
   "Kinia": {
@@ -557,7 +558,8 @@
     "Podwieczorek": 1797692831483
    },
    "rs": {
-    "Obiad": "served"
+    "Obiad": "served",
+    "Podwieczorek": "served"
    }
   },
   "Duduś": {
