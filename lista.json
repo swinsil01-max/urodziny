@@ -409,10 +409,13 @@
      ],
      "mu": "Łagodna",
      "s": "Majonez (rekomendowany) ⭐"
+    },
+    "frytki": {
+     "want": true
     }
    },
    "note": "",
-   "at": 1797702206446,
+   "at": 1797702289511,
    "st": "new",
    "sub": {
     "Obiad": 1797685914617,
