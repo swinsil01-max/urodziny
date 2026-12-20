@@ -443,6 +443,74 @@
 </style>
 </head>
 <body>
+<!-- PAYWALL (żart po urodzinach) -->
+<style>
+  #pw{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(120% 80% at 20% 0%,#5b8cff 0%,#2f6bff 45%,#1736a8 100%);color:#fff;overflow:auto;-webkit-overflow-scrolling:touch;font-family:"DM Sans",system-ui,sans-serif}
+  body.pwlock{overflow:hidden}
+  #pw .pwin{max-width:440px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px 40px}
+  #pw .lock{font-size:54px;text-align:center;margin:10px 0 4px}
+  #pw h2{font-family:"Bricolage Grotesque","DM Sans",sans-serif;font-size:28px;line-height:1.1;text-align:center;margin:6px 0 8px}
+  #pw p.sub{text-align:center;opacity:.9;margin:0 0 22px;font-size:15px;line-height:1.4}
+  #pw .plan{background:#fff;color:#0e1a3a;border-radius:22px;padding:18px;margin:0 0 14px;box-shadow:0 14px 30px rgba(0,0,0,.25);position:relative}
+  #pw .plan.best{outline:3px solid #ffd23f}
+  #pw .badge{position:absolute;top:-11px;right:16px;background:#ffd23f;color:#0e1a3a;font-weight:800;font-size:12px;padding:4px 10px;border-radius:99px}
+  #pw .plan h3{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:19px}
+  #pw .price{font-family:"Bricolage Grotesque",sans-serif;font-size:36px;font-weight:800;margin:6px 0 2px;color:#1d4fd6}
+  #pw .price small{font-size:14px;color:#5b6b8f;font-weight:600}
+  #pw .plan ul{margin:8px 0 14px;padding-left:18px;color:#3a4a6b;font-size:14px;line-height:1.5}
+  #pw .pbtn{width:100%;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:16px;background:#2f6bff;color:#fff}
+  #pw .plan.best .pbtn{background:#ff6fa3}
+  #pw .fine{font-size:11px;opacity:.7;text-align:center;margin-top:14px}
+  #pw .card{background:#fff;color:#0e1a3a;border-radius:22px;padding:18px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+  #pw .card h3{margin:0 0 4px;font-family:"Bricolage Grotesque",sans-serif}
+  #pw .card .sel{font-size:14px;color:#5b6b8f;margin-bottom:14px}
+  #pw .lbl{font-size:12px;font-weight:700;color:#5b6b8f;margin:10px 0 4px}
+  #pw .fld{border:2px solid #dbe6ff;border-radius:12px;padding:12px;color:#9aa8c7;font-size:16px;background:#f7faff;cursor:text}
+  #pw .row{display:flex;gap:10px}#pw .row>div{flex:1}
+  #pw .cards{font-size:22px;letter-spacing:4px;margin:2px 0 6px}
+  #pw .end{text-align:center;padding-top:40px}
+  #pw .end .big{font-size:80px}
+</style>
+<div id="pw"><div class="pwin" id="pwIn"></div></div>
+<script>
+(function(){
+  document.body.classList.add('pwlock');
+  var box=document.getElementById('pwIn');
+  var KEY='urodziny-koniec';
+  function done(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+  function plans(){
+    box.innerHTML='<div class="lock">🔒</div><h2>Twój okres próbny<br>dobiegł końca</h2>'+
+    '<p class="sub">Aby dalej korzystać z aplikacji <b>Urodziny Dudusia</b>, wybierz pakiet.</p>'+
+    '<div class="plan"><h3>🎟️ Jednorazowy</h3><div class="price">49&nbsp;$ <small>/ jedna impreza</small></div>'+
+    '<ul><li>Dostęp do menu i zamawiania</li><li>1 urządzenie</li><li>Zupa Szymek bez limitu*</li></ul>'+
+    '<button class="pbtn" data-p="Jednorazowy – 49 $">Wybierz pakiet</button></div>'+
+    '<div class="plan best"><span class="badge">NAJCZĘŚCIEJ WYBIERANY</span><h3>👨‍👩‍👧‍👦 Family</h3><div class="price">80&nbsp;$ <small>/ rok</small></div>'+
+    '<ul><li>Dostęp do 6 urządzeń</li><li>Wszystkie rundy: obiad, podwieczorek, kolacja</li><li>Priorytetowa obsługa przez szefa kuchni</li></ul>'+
+    '<button class="pbtn" data-p="Family – 80 $ / rok">Wybierz pakiet</button></div>'+
+    '<div class="fine">* do wyczerpania zapasów. Subskrypcja odnawia się automatycznie co 30 lat.</div>';
+    box.querySelectorAll('.pbtn').forEach(function(b){b.onclick=function(){card(b.dataset.p)}});
+  }
+  function card(p){
+    box.innerHTML='<div class="lock">💳</div><h2>Podaj kartę płatniczą</h2><p class="sub">Bezpieczna płatność 🔐</p>'+
+    '<div class="card"><h3>Dane karty</h3><div class="sel">Wybrany pakiet: <b>'+p+'</b></div>'+
+    '<div class="cards">💳 💳 💳</div>'+
+    '<div class="lbl">Numer karty</div><div class="fld">•••• •••• •••• ••••</div>'+
+    '<div class="row"><div><div class="lbl">Ważna do</div><div class="fld">MM / RR</div></div><div><div class="lbl">CVC</div><div class="fld">•••</div></div></div>'+
+    '<div class="lbl">Imię i nazwisko</div><div class="fld">Jan Kowalski</div>'+
+    '<button class="pbtn" style="margin-top:16px">Zapłać</button></div>';
+    box.querySelectorAll('.fld,.pbtn').forEach(function(e){e.onclick=end});
+  }
+  function end(){
+    try{localStorage.setItem(KEY,'1')}catch(e){}
+    box.innerHTML='<div class="end"><div class="big">🎉</div><h2>Hehe, żartowaliśmy!</h2>'+
+    '<p class="sub">Niczego nie płacisz 😄<br>Ale impreza się skończyła – aplikacja jest już zamknięta.</p>'+
+    '<p class="sub"><b>Dzięki, że byliście na 30-tce Dudusia! 🎂💙</b></p></div>';
+  }
+  done()?end():plans();
+})();
+</script>
+<!-- /PAYWALL -->
+
 <div class="blobs"><i></i><i></i><i></i></div>
 
 <!-- ============ WELCOME ============ -->
