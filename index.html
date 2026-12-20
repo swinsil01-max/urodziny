@@ -465,7 +465,7 @@
   #pw .card h3{margin:0 0 4px;font-family:"Bricolage Grotesque",sans-serif}
   #pw .card .sel{font-size:14px;color:#5b6b8f;margin-bottom:14px}
   #pw .lbl{font-size:12px;font-weight:700;color:#5b6b8f;margin:10px 0 4px}
-  #pw .fld{border:2px solid #dbe6ff;border-radius:12px;padding:12px;color:#9aa8c7;font-size:16px;background:#f7faff;cursor:text}
+  #pw .fld{display:block;width:100%;box-sizing:border-box;border:2px solid #dbe6ff;border-radius:12px;padding:12px;color:#0e1a3a;font:inherit;font-size:16px;background:#f7faff;outline:0}#pw .fld:focus{border-color:#2f6bff}#pw .fld::placeholder{color:#9aa8c7}
   #pw .row{display:flex;gap:10px}#pw .row>div{flex:1}
   #pw .cards{font-size:22px;letter-spacing:4px;margin:2px 0 6px}
   #pw .end{text-align:center;padding-top:40px}
@@ -494,11 +494,20 @@
     box.innerHTML='<div class="lock">💳</div><h2>Podaj kartę płatniczą</h2><p class="sub">Bezpieczna płatność 🔐</p>'+
     '<div class="card"><h3>Dane karty</h3><div class="sel">Wybrany pakiet: <b>'+p+'</b></div>'+
     '<div class="cards">💳 💳 💳</div>'+
-    '<div class="lbl">Numer karty</div><div class="fld">•••• •••• •••• ••••</div>'+
-    '<div class="row"><div><div class="lbl">Ważna do</div><div class="fld">MM / RR</div></div><div><div class="lbl">CVC</div><div class="fld">•••</div></div></div>'+
-    '<div class="lbl">Imię i nazwisko</div><div class="fld">Jan Kowalski</div>'+
-    '<button class="pbtn" style="margin-top:16px">Zapłać</button></div>';
-    box.querySelectorAll('.fld,.pbtn').forEach(function(e){e.onclick=end});
+    '<div class="lbl">Numer karty</div><input class="fld" id="pwN" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000">'+
+    '<div class="row"><div><div class="lbl">Ważna do</div><input class="fld" id="pwE" inputmode="numeric" maxlength="7" placeholder="MM / RR"></div><div><div class="lbl">CVC</div><input class="fld" id="pwC" inputmode="numeric" maxlength="4" placeholder="•••"></div></div>'+
+    '<div class="lbl">Imię i nazwisko</div><input class="fld" id="pwH" placeholder="Jan Kowalski">'+
+    '<button class="pbtn" id="pwPay" style="margin-top:16px">Zapłać</button></div>';
+    var ins=box.querySelectorAll('input');
+    ins.forEach(function(i){i.setAttribute('autocomplete','off');i.setAttribute('autocorrect','off');i.setAttribute('spellcheck','false');i.setAttribute('data-lpignore','true');i.setAttribute('data-1p-ignore','')});
+    var n=document.getElementById('pwN');
+    n.oninput=function(){var v=n.value.replace(/\D/g,'').slice(0,16);n.value=v.replace(/(.{4})/g,'$1 ').trim()};
+    var e=document.getElementById('pwE');
+    e.oninput=function(){var v=e.value.replace(/\D/g,'').slice(0,4);e.value=v.length>2?v.slice(0,2)+' / '+v.slice(2):v};
+    var c=document.getElementById('pwC');c.oninput=function(){c.value=c.value.replace(/\D/g,'').slice(0,4)};
+    document.getElementById('pwPay').onclick=function(){
+      var b=this;ins.forEach(function(i){i.value='';i.blur()});
+      b.disabled=true;b.textContent='Przetwarzanie płatności…';setTimeout(end,1600)};
   }
   function end(){
     try{localStorage.setItem(KEY,'1')}catch(e){}
